@@ -1,0 +1,286 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 1600 1000" xmlns="http://www.w3.org/2000/svg" class="svg-graphic pipeline-graphic" id="pipeline-svg">
+  <!-- Pipeline Stages with Detailed Reservation Stations -->
+  
+  <!-- Decode and Rename Stage -->
+  <g class="decode-rename-stage">
+    <rect x="50" y="50" width="1500" height="120" fill="#8e44ad" stroke="#9b59b6" stroke-width="2" rx="5"/>
+    <text x="800" y="80" text-anchor="middle" fill="#ecf0f1" font-family="monospace" font-size="16" font-weight="bold">Decode, Rename &amp; Dispatch Pipeline</text>
+    
+    <!-- RAT (Register Alias Table) -->
+    <rect x="70" y="95" width="180" height="65" fill="#9b59b6" stroke="#8e44ad" stroke-width="1" rx="3"/>
+    <text x="160" y="115" text-anchor="middle" fill="#ecf0f1" font-family="monospace" font-size="11" font-weight="bold">Register Alias Table</text>
+    <text x="80" y="130" fill="#ecf0f1" font-family="monospace" font-size="8">RAX: P45 → P72 (renamed)</text>
+    <text x="80" y="142" fill="#ecf0f1" font-family="monospace" font-size="8">ESI: P23 (target value)</text>
+    <text x="80" y="154" fill="#ecf0f1" font-family="monospace" font-size="8">168 physical registers</text>
+    
+    <!-- ROB Allocation -->
+    <rect x="270" y="95" width="180" height="65" fill="#9b59b6" stroke="#8e44ad" stroke-width="1" rx="3"/>
+    <text x="360" y="115" text-anchor="middle" fill="#ecf0f1" font-family="monospace" font-size="11" font-weight="bold">Reorder Buffer</text>
+    <text x="280" y="130" fill="#ecf0f1" font-family="monospace" font-size="8">Entry 45: LOAD r1,[P72+0] ✓</text>
+    <text x="280" y="142" fill="#ecf0f1" font-family="monospace" font-size="8">Entry 46: CMP r1,P23 ⚠</text>
+    <text x="280" y="154" fill="#ecf0f1" font-family="monospace" font-size="8">Entry 47: JE .found ⚠</text>
+    
+    <!-- Dispatch Logic -->
+    <rect x="470" y="95" width="180" height="65" fill="#9b59b6" stroke="#8e44ad" stroke-width="1" rx="3"/>
+    <text x="560" y="115" text-anchor="middle" fill="#ecf0f1" font-family="monospace" font-size="11" font-weight="bold">Dispatch Logic</text>
+    <text x="480" y="130" fill="#ecf0f1" font-family="monospace" font-size="8">Port assignment analysis</text>
+    <text x="480" y="142" fill="#ecf0f1" font-family="monospace" font-size="8">Resource availability check</text>
+    <text x="480" y="154" fill="#ecf0f1" font-family="monospace" font-size="8">8 μops/cycle capacity</text>
+  </g>
+
+  <!-- Reservation Stations Detail -->
+  <g class="reservation-stations-detail">
+    <rect x="50" y="200" width="1500" height="300" fill="#34495e" stroke="#2c3e50" stroke-width="2" rx="5"/>
+    <text x="800" y="230" text-anchor="middle" fill="#ecf0f1" font-family="monospace" font-size="16" font-weight="bold">Reservation Stations &amp; Execution Units</text>
+    
+    <!-- Integer Reservation Station -->
+    <g class="integer-rs">
+      <rect x="70" y="250" width="300" height="200" fill="#e74c3c" stroke="#c0392b" stroke-width="2" rx="5"/>
+      <text x="220" y="275" text-anchor="middle" fill="#ecf0f1" font-family="monospace" font-size="12" font-weight="bold">Integer Scheduler (97 entries)</text>
+      
+      <!-- RS Entries -->
+      <text x="80" y="295" fill="#ecf0f1" font-family="monospace" font-size="10">Entry Status:</text>
+      
+      <!-- Entry 0 -->
+      <rect x="80" y="305" width="260" height="18" fill="#27ae60" stroke="#2ecc71" stroke-width="1" rx="2"/>
+      <text x="85" y="317" fill="#ecf0f1" font-family="monospace" font-size="8">0: CMP P45,P23 | Src1:✓ Src2:✓ | Port 0,1,5,6 | READY</text>
+      
+      <!-- Entry 1 -->
+      <rect x="80" y="325" width="260" height="18" fill="#f39c12" stroke="#e67e22" stroke-width="1" rx="2"/>
+      <text x="85" y="337" fill="#2c3e50" font-family="monospace" font-size="8">1: LEA P72,[P72+8] | Src1:✓ | Port 1,5 | WAIT(LOAD)</text>
+      
+      <!-- Entry 2 -->
+      <rect x="80" y="345" width="260" height="18" fill="#e74c3c" stroke="#c0392b" stroke-width="1" rx="2"/>
+      <text x="85" y="357" fill="#ecf0f1" font-family="monospace" font-size="8">2: TEST P72,P72 | Src1:? | Port 0,1,5,6 | BLOCKED</text>
+      
+      <text x="80" y="375" fill="#bdc3c7" font-family="monospace" font-size="9">Wakeup Logic:</text>
+      <text x="85" y="388" fill="#bdc3c7" font-family="monospace" font-size="8">• Tag broadcast network</text>
+      <text x="85" y="400" fill="#bdc3c7" font-family="monospace" font-size="8">• Age-based selection</text>
+      <text x="85" y="412" fill="#bdc3c7" font-family="monospace" font-size="8">• Bypass forwarding</text>
+      <text x="85" y="424" fill="#bdc3c7" font-family="monospace" font-size="8">• Speculative scheduling</text>
+    </g>
+    
+    <!-- Memory Reservation Station -->
+    <g class="memory-rs">
+      <rect x="390" y="250" width="300" height="200" fill="#27ae60" stroke="#2ecc71" stroke-width="2" rx="5"/>
+      <text x="540" y="275" text-anchor="middle" fill="#ecf0f1" font-family="monospace" font-size="12" font-weight="bold">Memory Scheduler</text>
+      
+      <text x="400" y="295" fill="#ecf0f1" font-family="monospace" font-size="10">Load Buffer (70 entries):</text>
+      
+      <!-- Load Entry -->
+      <rect x="400" y="305" width="270" height="18" fill="#2ecc71" stroke="#27ae60" stroke-width="1" rx="2"/>
+      <text x="405" y="317" fill="#ecf0f1" font-family="monospace" font-size="8">LB0: LOAD P45,[P72+0] | Addr:0x7fff1234 | L1D HIT | 4 cyc</text>
+      
+      <rect x="400" y="325" width="270" height="18" fill="#f39c12" stroke="#e67e22" stroke-width="1" rx="2"/>
+      <text x="405" y="337" fill="#2c3e50" font-family="monospace" font-size="8">LB1: LOAD P73,[P72+8] | Addr:0x7fff123c | L1D MISS | 300 cyc</text>
+      
+      <text x="400" y="355" fill="#ecf0f1" font-family="monospace" font-size="10">Store Buffer (56 entries): EMPTY</text>
+      
+      <text x="400" y="375" fill="#bdc3c7" font-family="monospace" font-size="9">Memory Disambiguation:</text>
+      <text x="405" y="388" fill="#bdc3c7" font-family="monospace" font-size="8">• Address comparison logic</text>
+      <text x="405" y="400" fill="#bdc3c7" font-family="monospace" font-size="8">• Store-to-load forwarding</text>
+      <text x="405" y="412" fill="#bdc3c7" font-family="monospace" font-size="8">• Memory ordering violations</text>
+      <text x="405" y="424" fill="#bdc3c7" font-family="monospace" font-size="8">• Prefetch coordination</text>
+    </g>
+    
+    <!-- Execution Ports -->
+    <g class="execution-ports">
+      <rect x="710" y="250" width="820" height="200" fill="#2c3e50" stroke="#34495e" stroke-width="2" rx="5"/>
+      <text x="1120" y="275" text-anchor="middle" fill="#ecf0f1" font-family="monospace" font-size="12" font-weight="bold">Execution Ports (Intel Skylake)</text>
+      
+      <!-- Port 0 -->
+      <rect x="730" y="290" width="160" height="35" fill="#3498db" stroke="#2980b9" stroke-width="1" rx="2"/>
+      <text x="810" y="305" text-anchor="middle" fill="#ecf0f1" font-family="monospace" font-size="9" font-weight="bold">Port 0</text>
+      <text x="810" y="318" text-anchor="middle" fill="#bdc3c7" font-family="monospace" font-size="7">ALU, FPU, DIV, Branch</text>
+      
+      <!-- Port 1 -->
+      <rect x="900" y="290" width="160" height="35" fill="#3498db" stroke="#2980b9" stroke-width="1" rx="2"/>
+      <text x="980" y="305" text-anchor="middle" fill="#ecf0f1" font-family="monospace" font-size="9" font-weight="bold">Port 1</text>
+      <text x="980" y="318" text-anchor="middle" fill="#bdc3c7" font-family="monospace" font-size="7">ALU, FPU, MUL, BitScan</text>
+      
+      <!-- Port 2 -->
+      <rect x="1070" y="290" width="160" height="35" fill="#e67e22" stroke="#d35400" stroke-width="1" rx="2"/>
+      <text x="1150" y="305" text-anchor="middle" fill="#ecf0f1" font-family="monospace" font-size="9" font-weight="bold">Port 2</text>
+      <text x="1150" y="318" text-anchor="middle" fill="#bdc3c7" font-family="monospace" font-size="7">LOAD + AGU</text>
+      
+      <!-- Port 3 -->
+      <rect x="1240" y="290" width="160" height="35" fill="#e67e22" stroke="#d35400" stroke-width="1" rx="2"/>
+      <text x="1320" y="305" text-anchor="middle" fill="#ecf0f1" font-family="monospace" font-size="9" font-weight="bold">Port 3</text>
+      <text x="1320" y="318" text-anchor="middle" fill="#bdc3c7" font-family="monospace" font-size="7">LOAD + AGU</text>
+      
+      <!-- Port 4 -->
+      <rect x="730" y="335" width="160" height="35" fill="#9b59b6" stroke="#8e44ad" stroke-width="1" rx="2"/>
+      <text x="810" y="350" text-anchor="middle" fill="#ecf0f1" font-family="monospace" font-size="9" font-weight="bold">Port 4</text>
+      <text x="810" y="363" text-anchor="middle" fill="#bdc3c7" font-family="monospace" font-size="7">STORE DATA</text>
+      
+      <!-- Port 5 -->
+      <rect x="900" y="335" width="160" height="35" fill="#3498db" stroke="#2980b9" stroke-width="1" rx="2"/>
+      <text x="980" y="350" text-anchor="middle" fill="#ecf0f1" font-family="monospace" font-size="9" font-weight="bold">Port 5</text>
+      <text x="980" y="363" text-anchor="middle" fill="#bdc3c7" font-family="monospace" font-size="7">ALU, FPU, Branch</text>
+      
+      <!-- Port 6 -->
+      <rect x="1070" y="335" width="160" height="35" fill="#3498db" stroke="#2980b9" stroke-width="1" rx="2"/>
+      <text x="1150" y="350" text-anchor="middle" fill="#ecf0f1" font-family="monospace" font-size="9" font-weight="bold">Port 6</text>
+      <text x="1150" y="363" text-anchor="middle" fill="#bdc3c7" font-family="monospace" font-size="7">ALU, Branch, LEA</text>
+      
+      <!-- Port 7 -->
+      <rect x="1240" y="335" width="160" height="35" fill="#9b59b6" stroke="#8e44ad" stroke-width="1" rx="2"/>
+      <text x="1320" y="350" text-anchor="middle" fill="#ecf0f1" font-family="monospace" font-size="9" font-weight="bold">Port 7</text>
+      <text x="1320" y="363" text-anchor="middle" fill="#bdc3c7" font-family="monospace" font-size="7">STORE ADDR + AGU</text>
+      
+      <!-- Current Utilization -->
+      <text x="730" y="390" fill="#ecf0f1" font-family="monospace" font-size="10">Current Cycle Utilization:</text>
+      <text x="740" y="405" fill="#2ecc71" font-family="monospace" font-size="9">Port 0: CMP (executing)</text>
+      <text x="740" y="418" fill="#f39c12" font-family="monospace" font-size="9">Port 2: LOAD (cache miss stall)</text>
+      <text x="740" y="431" fill="#95a5a6" font-family="monospace" font-size="9">Ports 1,3,4,5,6,7: idle</text>
+    </g>
+  </g>
+
+  <!-- Memory Subsystem Detail -->
+  <g class="memory-subsystem-detail">
+    <rect x="50" y="530" width="1500" height="200" fill="#1abc9c" stroke="#16a085" stroke-width="2" rx="5"/>
+    <text x="800" y="560" text-anchor="middle" fill="#2c3e50" font-family="monospace" font-size="16" font-weight="bold">Memory Subsystem &amp; Cache Hierarchy</text>
+    
+    <!-- L1D Cache Detail -->
+    <rect x="70" y="580" width="220" height="130" fill="#2ecc71" stroke="#27ae60" stroke-width="2" rx="3"/>
+    <text x="180" y="600" text-anchor="middle" fill="#ecf0f1" font-family="monospace" font-size="11" font-weight="bold">L1D Cache (32KB)</text>
+    <text x="80" y="620" fill="#ecf0f1" font-family="monospace" font-size="9">Current Access:</text>
+    <text x="85" y="635" fill="#2ecc71" font-family="monospace" font-size="8">✓ 0x7fff1234: HIT (set 52, way 3)</text>
+    <text x="85" y="648" fill="#e74c3c" font-family="monospace" font-size="8">✗ 0x7fff123c: MISS (set 56, way ?)</text>
+    <text x="80" y="668" fill="#bdc3c7" font-family="monospace" font-size="8">8-way set associative</text>
+    <text x="80" y="680" fill="#bdc3c7" font-family="monospace" font-size="8">64-byte cache lines</text>
+    <text x="80" y="692" fill="#bdc3c7" font-family="monospace" font-size="8">4-5 cycle hit latency</text>
+    
+    <!-- L2 Cache Detail -->
+    <rect x="310" y="580" width="220" height="130" fill="#3498db" stroke="#2980b9" stroke-width="2" rx="3"/>
+    <text x="420" y="600" text-anchor="middle" fill="#ecf0f1" font-family="monospace" font-size="11" font-weight="bold">L2 Cache (1MB)</text>
+    <text x="320" y="620" fill="#ecf0f1" font-family="monospace" font-size="9">Miss Handling:</text>
+    <text x="325" y="635" fill="#f39c12" font-family="monospace" font-size="8">⚠ 0x7fff123c: Checking...</text>
+    <text x="325" y="648" fill="#95a5a6" font-family="monospace" font-size="8">MSHR allocated</text>
+    <text x="320" y="668" fill="#bdc3c7" font-family="monospace" font-size="8">16-way set associative</text>
+    <text x="320" y="680" fill="#bdc3c7" font-family="monospace" font-size="8">Inclusive of L1</text>
+    <text x="320" y="692" fill="#bdc3c7" font-family="monospace" font-size="8">12-14 cycle hit latency</text>
+    
+    <!-- L3 Cache Detail -->
+    <rect x="550" y="580" width="220" height="130" fill="#9b59b6" stroke="#8e44ad" stroke-width="2" rx="3"/>
+    <text x="660" y="600" text-anchor="middle" fill="#ecf0f1" font-family="monospace" font-size="11" font-weight="bold">L3 Cache (8MB)</text>
+    <text x="560" y="620" fill="#ecf0f1" font-family="monospace" font-size="9">Shared across cores:</text>
+    <text x="565" y="635" fill="#f39c12" font-family="monospace" font-size="8">⚠ 0x7fff123c: Lookup in progress</text>
+    <text x="565" y="648" fill="#95a5a6" font-family="monospace" font-size="8">Ring bus latency: ~40 cycles</text>
+    <text x="560" y="668" fill="#bdc3c7" font-family="monospace" font-size="8">16-way set associative</text>
+    <text x="560" y="680" fill="#bdc3c7" font-family="monospace" font-size="8">Non-inclusive</text>
+    <text x="560" y="692" fill="#bdc3c7" font-family="monospace" font-size="8">40-45 cycle hit latency</text>
+    
+    <!-- Memory Controller -->
+    <rect x="790" y="580" width="220" height="130" fill="#e74c3c" stroke="#c0392b" stroke-width="2" rx="3"/>
+    <text x="900" y="600" text-anchor="middle" fill="#ecf0f1" font-family="monospace" font-size="11" font-weight="bold">Memory Controller</text>
+    <text x="800" y="620" fill="#ecf0f1" font-family="monospace" font-size="9">DRAM Access:</text>
+    <text x="805" y="635" fill="#e74c3c" font-family="monospace" font-size="8">✗ 0x7fff123c: Page miss</text>
+    <text x="805" y="648" fill="#c0392b" font-family="monospace" font-size="8">RAS-CAS-precharge penalty</text>
+    <text x="800" y="668" fill="#bdc3c7" font-family="monospace" font-size="8">DDR4-3200</text>
+    <text x="800" y="680" fill="#bdc3c7" font-family="monospace" font-size="8">~300 cycle latency</text>
+    <text x="800" y="692" fill="#bdc3c7" font-family="monospace" font-size="8">64GB/s bandwidth</text>
+    
+    <!-- Prefetcher Detail -->
+    <rect x="1030" y="580" width="220" height="130" fill="#95a5a6" stroke="#7f8c8d" stroke-width="2" rx="3"/>
+    <text x="1140" y="600" text-anchor="middle" fill="#2c3e50" font-family="monospace" font-size="11" font-weight="bold">Hardware Prefetchers</text>
+    <text x="1040" y="620" fill="#2c3e50" font-family="monospace" font-size="9">Status:</text>
+    <text x="1045" y="635" fill="#c0392b" font-family="monospace" font-size="8">✗ Stream: No pattern detected</text>
+    <text x="1045" y="648" fill="#c0392b" font-family="monospace" font-size="8">✗ Stride: Irregular access</text>
+    <text x="1040" y="668" fill="#bdc3c7" font-family="monospace" font-size="8">L1: Next-line prefetch</text>
+    <text x="1040" y="680" fill="#bdc3c7" font-family="monospace" font-size="8">L2: Stream + spatial</text>
+    <text x="1040" y="692" fill="#bdc3c7" font-family="monospace" font-size="8">Adaptive throttling</text>
+    
+    <!-- TLB Detail -->
+    <rect x="1270" y="580" width="220" height="130" fill="#f39c12" stroke="#e67e22" stroke-width="2" rx="3"/>
+    <text x="1380" y="600" text-anchor="middle" fill="#2c3e50" font-family="monospace" font-size="11" font-weight="bold">TLB Hierarchy</text>
+    <text x="1280" y="620" fill="#2c3e50" font-family="monospace" font-size="9">Address Translation:</text>
+    <text x="1285" y="635" fill="#2ecc71" font-family="monospace" font-size="8">✓ 0x7fff1234 → 0x12cf1234</text>
+    <text x="1285" y="648" fill="#f39c12" font-family="monospace" font-size="8">⚠ 0x7fff123c: L1 DTLB miss</text>
+    <text x="1280" y="668" fill="#bdc3c7" font-family="monospace" font-size="8">L1 DTLB: 64 entries</text>
+    <text x="1280" y="680" fill="#bdc3c7" font-family="monospace" font-size="8">L2 STLB: 1536 entries</text>
+    <text x="1280" y="692" fill="#bdc3c7" font-family="monospace" font-size="8">Page walk: 4-level</text>
+  </g>
+
+  <!-- Performance Impact Analysis -->
+  <g class="performance-impact">
+    <rect x="50" y="760" width="1500" height="150" fill="#34495e" stroke="#2c3e50" stroke-width="2" rx="5"/>
+    <text x="800" y="790" text-anchor="middle" fill="#ecf0f1" font-family="monospace" font-size="16" font-weight="bold">Performance Impact Analysis</text>
+    
+    <text x="70" y="820" fill="#ecf0f1" font-family="monospace" font-size="11">Critical Path Analysis:</text>
+    <text x="90" y="838" fill="#e74c3c" font-family="monospace" font-size="10">🔥 BOTTLENECK: Memory latency dominates (300 cycles vs 2 cycle compare)</text>
+    <text x="90" y="853" fill="#f39c12" font-family="monospace" font-size="10">⚠ Branch prediction accuracy critical (misprediction = 15-20 cycle penalty)</text>
+    <text x="90" y="868" fill="#2ecc71" font-family="monospace" font-size="10">✓ Execution units underutilized (plenty of available ports)</text>
+    <text x="90" y="883" fill="#3498db" font-family="monospace" font-size="10">ℹ Out-of-order window helps hide some latency (ROB: 224 entries)</text>
+    
+    <text x="650" y="820" fill="#ecf0f1" font-family="monospace" font-size="11">Optimization Strategies:</text>
+    <text x="670" y="838" fill="#2ecc71" font-family="monospace" font-size="10">✓ Prefetch software hints: __builtin_prefetch(current->next)</text>
+    <text x="670" y="853" fill="#2ecc71" font-family="monospace" font-size="10">✓ Cache-friendly data layout: struct-of-arrays instead of array-of-structs</text>
+    <text x="670" y="868" fill="#2ecc71" font-family="monospace" font-size="10">✓ Loop unrolling: reduce branch overhead, increase ILP</text>
+    <text x="670" y="883" fill="#2ecc71" font-family="monospace" font-size="10">✓ Alternative algorithms: skip lists, B+ trees for better locality</text>
+    
+    <text x="1250" y="820" fill="#ecf0f1" font-family="monospace" font-size="11">Metrics:</text>
+    <text x="1270" y="838" fill="#c0392b" font-family="monospace" font-size="10">IPC: ~0.2</text>
+    <text x="1270" y="853" fill="#e67e22" font-family="monospace" font-size="10">Backend Bound: 85%</text>
+    <text x="1270" y="868" fill="#3498db" font-family="monospace" font-size="10">Cache MPKI: 950</text>
+    <text x="1270" y="883" fill="#95a5a6" font-family="monospace" font-size="10">Branch MPKI: 25</text>
+  </g>
+
+  <!-- Flow arrows -->
+  <g class="flow-arrows">
+    <!-- Decode to RS -->
+    <path d="M 400 170 L 220 250" stroke="#9b59b6" stroke-width="3" fill="none" marker-end="url(#arrow-purple)" class="flow-decode"/>
+    <path d="M 600 170 L 540 250" stroke="#9b59b6" stroke-width="3" fill="none" marker-end="url(#arrow-purple)" class="flow-decode"/>
+    
+    <!-- RS to Execution -->
+    <path d="M 370 350 L 730 320" stroke="#e74c3c" stroke-width="3" fill="none" marker-end="url(#arrow-red)" class="flow-execute"/>
+    <path d="M 540 450 L 1150 330" stroke="#27ae60" stroke-width="3" fill="none" marker-end="url(#arrow-green)" class="flow-memory"/>
+    
+    <!-- Memory hierarchy -->
+    <path d="M 180 530 L 180 580" stroke="#1abc9c" stroke-width="3" fill="none" marker-end="url(#arrow-teal)" class="flow-memory-hier"/>
+    <path d="M 420 530 L 420 580" stroke="#1abc9c" stroke-width="3" fill="none" marker-end="url(#arrow-teal)" class="flow-memory-hier"/>
+  </g>
+
+  <!-- Arrow markers -->
+  <defs>
+    <marker id="arrow-purple" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#9b59b6"/>
+    </marker>
+    <marker id="arrow-red" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#e74c3c"/>
+    </marker>
+    <marker id="arrow-green" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#27ae60"/>
+    </marker>
+    <marker id="arrow-teal" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#1abc9c"/>
+    </marker>
+    
+    <!-- Animations -->
+    <style>
+      .flow-decode { 
+        stroke-dasharray: 8;
+        animation: flow-down 2s linear infinite;
+      }
+      .flow-execute { 
+        stroke-dasharray: 6;
+        animation: flow-right 1.5s linear infinite;
+      }
+      .flow-memory { 
+        stroke-dasharray: 10;
+        animation: flow-memory-anim 3s linear infinite;
+      }
+      
+      @keyframes flow-down {
+        to { stroke-dashoffset: -16; }
+      }
+      @keyframes flow-right {
+        to { stroke-dashoffset: -12; }
+      }
+      @keyframes flow-memory-anim {
+        to { stroke-dashoffset: -20; }
+      }
+    </style>
+  </defs>
+</svg>

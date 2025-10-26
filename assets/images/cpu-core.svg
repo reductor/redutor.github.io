@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" class="svg-graphic core-graphic" id="core-svg">
+  <!-- Frontend section background -->
+  <rect x="30" y="30" width="540" height="200" fill="rgba(255, 107, 107, 0.1)" stroke="#ff6b6b" stroke-width="1" rx="5"/>
+  <text x="40" y="50" fill="#ff6b6b" font-family="monospace" font-size="14" font-weight="bold">Frontend</text>
+  
+  <!-- Instruction Fetch and Decode -->
+  <rect x="50" y="70" width="500" height="60" fill="#ff6b6b" stroke="#333" stroke-width="2" rx="5"/>
+  <text x="300" y="105" text-anchor="middle" dominant-baseline="central" fill="white" font-family="monospace" font-size="12" font-weight="bold">Instruction Fetch &amp; Decode</text>
+  
+  <!-- Micro-op Cache -->
+  <rect x="50" y="150" width="200" height="60" fill="#4ecdc4" stroke="#333" stroke-width="2" rx="5"/>
+  <text x="150" y="185" text-anchor="middle" dominant-baseline="central" fill="white" font-family="monospace" font-size="12" font-weight="bold">Micro-op Cache</text>
+  
+  <!-- Branch Predictor -->
+  <rect x="350" y="150" width="200" height="60" fill="#45b7d1" stroke="#333" stroke-width="2" rx="5"/>
+  <text x="450" y="185" text-anchor="middle" dominant-baseline="central" fill="white" font-family="monospace" font-size="12" font-weight="bold">Branch Predictor</text>
+  
+  <!-- Backend section background -->
+  <rect x="30" y="250" width="540" height="320" fill="rgba(169, 155, 254, 0.1)" stroke="#a29bfe" stroke-width="1" rx="5"/>
+  <text x="40" y="270" fill="#a29bfe" font-family="monospace" font-size="14" font-weight="bold">Backend</text>
+  
+  <!-- Register Renaming -->
+  <rect x="50" y="290" width="500" height="40" fill="#f9ca24" stroke="#333" stroke-width="2" rx="5"/>
+  <text x="300" y="315" text-anchor="middle" dominant-baseline="central" fill="black" font-family="monospace" font-size="12" font-weight="bold">Register Renaming</text>
+  
+  <!-- Scheduler/Reservation Stations -->
+  <rect x="50" y="350" width="200" height="80" fill="#6c5ce7" stroke="#333" stroke-width="2" rx="5"/>
+  <text x="150" y="380" text-anchor="middle" dominant-baseline="central" fill="white" font-family="monospace" font-size="11" font-weight="bold">Scheduler</text>
+  <text x="150" y="400" text-anchor="middle" dominant-baseline="central" fill="white" font-family="monospace" font-size="9">Reservation Stations</text>
+  
+  <!-- Execution Units -->
+  <rect x="300" y="350" width="100" height="80" fill="#a29bfe" stroke="#333" stroke-width="2" rx="5"/>
+  <text x="350" y="385" text-anchor="middle" dominant-baseline="central" fill="white" font-family="monospace" font-size="11" font-weight="bold">ALU</text>
+  <text x="350" y="405" text-anchor="middle" dominant-baseline="central" fill="white" font-family="monospace" font-size="9">Integer</text>
+  
+  <rect x="450" y="350" width="100" height="80" fill="#fd79a8" stroke="#333" stroke-width="2" rx="5"/>
+  <text x="500" y="385" text-anchor="middle" dominant-baseline="central" fill="white" font-family="monospace" font-size="11" font-weight="bold">FPU</text>
+  <text x="500" y="405" text-anchor="middle" dominant-baseline="central" fill="white" font-family="monospace" font-size="9">Float/Vector</text>
+  
+  <!-- Load/Store Unit -->
+  <rect x="50" y="450" width="200" height="60" fill="#00b894" stroke="#333" stroke-width="2" rx="5"/>
+  <text x="150" y="485" text-anchor="middle" dominant-baseline="central" fill="white" font-family="monospace" font-size="12" font-weight="bold">Load/Store Unit</text>
+  
+  <!-- L1 Caches -->
+  <rect x="300" y="450" width="100" height="25" fill="#e17055" stroke="#333" stroke-width="2" rx="3"/>
+  <text x="350" y="467" text-anchor="middle" dominant-baseline="central" fill="white" font-family="monospace" font-size="10" font-weight="bold">L1I Cache</text>
+  
+  <rect x="450" y="450" width="100" height="25" fill="#e17055" stroke="#333" stroke-width="2" rx="3"/>
+  <text x="500" y="467" text-anchor="middle" dominant-baseline="central" fill="white" font-family="monospace" font-size="10" font-weight="bold">L1D Cache</text>
+  
+  <!-- L2 Cache -->
+  <rect x="300" y="490" width="250" height="40" fill="#d63031" stroke="#333" stroke-width="2" rx="5"/>
+  <text x="425" y="515" text-anchor="middle" dominant-baseline="central" fill="white" font-family="monospace" font-size="12" font-weight="bold">L2 Cache</text>
+  
+  <!-- Retirement section -->
+  <rect x="30" y="590" width="540" height="80" fill="rgba(0, 184, 148, 0.1)" stroke="#00b894" stroke-width="1" rx="5"/>
+  <text x="40" y="610" fill="#00b894" font-family="monospace" font-size="14" font-weight="bold">Retirement</text>
+  
+  <rect x="50" y="620" width="500" height="40" fill="#00b894" stroke="#333" stroke-width="2" rx="5"/>
+  <text x="300" y="645" text-anchor="middle" dominant-baseline="central" fill="white" font-family="monospace" font-size="12" font-weight="bold">Reorder Buffer &amp; Commit Logic</text>
+  
+  <!-- Data flow arrows -->
+  <defs>
+    <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#00ff88"/>
+    </marker>
+  </defs>
+  
+  <!-- Main pipeline flow -->
+  <line x1="300" y1="130" x2="300" y2="290" stroke="#00ff88" stroke-width="3" class="data-flow" marker-end="url(#arrowhead)"/>
+  <line x1="300" y1="330" x2="300" y2="350" stroke="#00ff88" stroke-width="3" class="data-flow" marker-end="url(#arrowhead)"/>
+  <line x1="150" y1="430" x2="150" y2="450" stroke="#00ff88" stroke-width="2" class="data-flow" marker-end="url(#arrowhead)"/>
+  <line x1="350" y1="430" x2="350" y2="450" stroke="#00ff88" stroke-width="2" class="data-flow" marker-end="url(#arrowhead)"/>
+  <line x1="500" y1="430" x2="500" y2="450" stroke="#00ff88" stroke-width="2" class="data-flow" marker-end="url(#arrowhead)"/>
+  
+  <!-- Branch prediction feedback -->
+  <path d="M 450 150 Q 580 100 580 300 Q 580 500 350 130" fill="none" stroke="#45b7d1" stroke-width="2" opacity="0.6" stroke-dasharray="3,3"/>
+  
+  <!-- Memory hierarchy connections -->
+  <line x1="250" y1="480" x2="300" y2="465" stroke="#e17055" stroke-width="2" opacity="0.7"/>
+  <line x1="250" y1="480" x2="450" y2="465" stroke="#e17055" stroke-width="2" opacity="0.7"/>
+  <line x1="425" y1="475" x2="425" y2="490" stroke="#d63031" stroke-width="2" opacity="0.7"/>
+  
+  <!-- Out-of-order execution visualization -->
+  <g opacity="0.3">
+    <circle cx="150" cy="390" r="3" fill="#6c5ce7" class="pulse"/>
+    <circle cx="350" cy="390" r="3" fill="#a29bfe" class="pulse"/>
+    <circle cx="500" cy="390" r="3" fill="#fd79a8" class="pulse"/>
+  </g>
+</svg>

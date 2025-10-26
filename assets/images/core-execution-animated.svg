@@ -1,0 +1,279 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 1400 1000" xmlns="http://www.w3.org/2000/svg" class="svg-graphic execution-animated-graphic" id="execution-animated-svg">
+  <defs>
+    <!-- Gradients for execution highlighting -->
+    <linearGradient id="executionGlow" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#ff6b6b;stop-opacity:0"/>
+      <stop offset="50%" style="stop-color:#ff6b6b;stop-opacity:0.8"/>
+      <stop offset="100%" style="stop-color:#ff6b6b;stop-opacity:0"/>
+    </linearGradient>
+    <linearGradient id="dataFlow" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#4ecdc4;stop-opacity:0.3"/>
+      <stop offset="50%" style="stop-color:#4ecdc4;stop-opacity:1"/>
+      <stop offset="100%" style="stop-color:#4ecdc4;stop-opacity:0.3"/>
+    </linearGradient>
+    
+    <!-- Animation paths -->
+    <marker id="flowArrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <polygon points="0,0 6,3 0,6" fill="#4ecdc4"/>
+    </marker>
+  </defs>
+
+  <!-- Base CPU Core Layout (always visible) -->
+  <g class="base-core" opacity="1">
+    <rect x="50" y="50" width="1300" height="900" fill="#1a1a1a" stroke="#333" stroke-width="2" rx="10"/>
+    <text x="70" y="80" fill="#fff" font-family="monospace" font-size="16" font-weight="bold">Intel Golden Cove P-Core</text>
+    
+    <!-- Frontend section outline -->
+    <rect x="80" y="100" width="1240" height="180" fill="none" stroke="#ff6b6b" stroke-width="2" rx="5" class="frontend-boundary"/>
+    <text x="90" y="125" fill="#ff6b6b" font-family="monospace" font-size="14">Frontend Pipeline</text>
+    
+    <!-- Backend section outline -->
+    <rect x="80" y="300" width="1240" height="320" fill="none" stroke="#4ecdc4" stroke-width="2" rx="5" class="backend-boundary"/>
+    <text x="90" y="325" fill="#4ecdc4" font-family="monospace" font-size="14">Backend Execution</text>
+    
+    <!-- Memory subsystem outline -->
+    <rect x="80" y="640" width="1240" height="280" fill="none" stroke="#f39c12" stroke-width="2" rx="5" class="memory-boundary"/>
+    <text x="90" y="665" fill="#f39c12" font-family="monospace" font-size="14">Memory Hierarchy</text>
+  </g>
+
+  <!-- Layer 1: Frontend Detail (initially hidden) -->
+  <g class="frontend-detail" opacity="0" transform="scale(1)">
+    <!-- Instruction Fetch Unit -->
+    <rect x="100" y="140" width="180" height="80" fill="#2c3e50" stroke="#ff6b6b" stroke-width="2" rx="3" class="fetch-unit"/>
+    <text x="110" y="160" fill="#ff6b6b" font-family="monospace" font-size="12" font-weight="bold">Instruction Fetch</text>
+    <text x="110" y="175" fill="#ecf0f1" font-family="monospace" font-size="10">32KB I-Cache</text>
+    <text x="110" y="190" fill="#ecf0f1" font-family="monospace" font-size="10">16B/cycle fetch</text>
+    <text x="110" y="205" fill="#4ecdc4" font-family="monospace" font-size="9" class="fetch-data">Raw bytes: 48 8b 40 08...</text>
+    
+    <!-- Predecode Unit -->
+    <rect x="300" y="140" width="180" height="80" fill="#2c3e50" stroke="#e67e22" stroke-width="2" rx="3" class="predecode-unit"/>
+    <text x="310" y="160" fill="#e67e22" font-family="monospace" font-size="12" font-weight="bold">Predecode</text>
+    <text x="310" y="175" fill="#ecf0f1" font-family="monospace" font-size="10">Boundary detection</text>
+    <text x="310" y="190" fill="#ecf0f1" font-family="monospace" font-size="10">Length marking</text>
+    <text x="310" y="205" fill="#4ecdc4" font-family="monospace" font-size="9" class="predecode-data">Marked boundaries</text>
+    
+    <!-- Predecode Logic (initially hidden) -->
+    <g class="predecode-logic" opacity="0">
+      <rect x="305" y="145" width="170" height="10" fill="#e67e22" opacity="0.3" rx="2"/>
+      <text x="310" y="155" fill="#fff" font-family="monospace" font-size="8">Analyzing x86 variable-length encoding</text>
+    </g>
+    
+    <!-- Instruction Boundaries (initially hidden) -->
+    <g class="instruction-boundaries">
+      <line x1="320" y1="145" x2="320" y2="215" stroke="#ffff00" stroke-width="2" class="instruction-boundary" opacity="0"/>
+      <line x1="350" y1="145" x2="350" y2="215" stroke="#ffff00" stroke-width="2" class="instruction-boundary" opacity="0"/>
+      <line x1="380" y1="145" x2="380" y2="215" stroke="#ffff00" stroke-width="2" class="instruction-boundary" opacity="0"/>
+      <line x1="410" y1="145" x2="410" y2="215" stroke="#ffff00" stroke-width="2" class="instruction-boundary" opacity="0"/>
+    </g>
+    
+    <!-- Predecode Analysis Text (initially hidden) -->
+    <text x="485" y="165" fill="#e67e22" font-family="monospace" font-size="9" class="predecode-analysis" opacity="0">Analysis results...</text>
+    
+    <!-- Decode Units -->
+    <rect x="500" y="140" width="200" height="80" fill="#2c3e50" stroke="#9b59b6" stroke-width="2" rx="3" class="decode-unit"/>
+    <text x="510" y="160" fill="#9b59b6" font-family="monospace" font-size="12" font-weight="bold">Decode (6-wide)</text>
+    <text x="510" y="175" fill="#ecf0f1" font-family="monospace" font-size="10">x86-64 → μops</text>
+    <text x="510" y="190" fill="#ecf0f1" font-family="monospace" font-size="10">Macro-fusion</text>
+    <text x="510" y="205" fill="#4ecdc4" font-family="monospace" font-size="9" class="decode-data">MOV R1, [R2+8]</text>
+    
+    <!-- μop Generation -->
+    <rect x="720" y="140" width="200" height="80" fill="#2c3e50" stroke="#f39c12" stroke-width="2" rx="3" class="uop-unit"/>
+    <text x="730" y="160" fill="#f39c12" font-family="monospace" font-size="12" font-weight="bold">μop Generation</text>
+    <text x="730" y="175" fill="#ecf0f1" font-family="monospace" font-size="10">Complex split</text>
+    <text x="730" y="190" fill="#ecf0f1" font-family="monospace" font-size="10">Rename ready</text>
+    <text x="730" y="205" fill="#4ecdc4" font-family="monospace" font-size="9" class="uop-data">LOAD_μop</text>
+    
+    <!-- Branch Predictor (moved below) -->
+    <rect x="100" y="240" width="280" height="60" fill="#34495e" stroke="#2ecc71" stroke-width="2" rx="3"/>
+    <text x="110" y="260" fill="#2ecc71" font-family="monospace" font-size="12" font-weight="bold">Branch Predictor</text>
+    <text x="110" y="275" fill="#ecf0f1" font-family="monospace" font-size="10">2-level adaptive, BTB, RAS</text>
+    <text x="110" y="290" fill="#ecf0f1" font-family="monospace" font-size="10" class="bp-confidence">Confidence: 99.2%</text>
+
+    <!-- Data transformation visualization -->
+    <g class="instruction-flow" opacity="0">
+      <!-- Stage 1: Raw bytes -->
+      <rect x="110" y="225" width="160" height="12" fill="#34495e" rx="2" class="data-block raw-bytes" opacity="0"/>
+      <rect x="110" y="225" width="0" height="12" fill="#4ecdc4" rx="2" class="data-progress raw-progress"/>
+      
+      <!-- Stage 2: Predecoded -->
+      <rect x="310" y="225" width="160" height="12" fill="#34495e" rx="2" class="data-block predecode-bytes" opacity="0"/>
+      <rect x="310" y="225" width="0" height="12" fill="#e67e22" rx="2" class="data-progress predecode-progress"/>
+      
+      <!-- Stage 3: x86-64 instructions -->
+      <rect x="510" y="225" width="180" height="12" fill="#34495e" rx="2" class="data-block decode-bytes" opacity="0"/>
+      <rect x="510" y="225" width="0" height="12" fill="#9b59b6" rx="2" class="data-progress decode-progress"/>
+      
+      <!-- Stage 4: μops -->
+      <rect x="730" y="225" width="180" height="12" fill="#34495e" rx="2" class="data-block uop-bytes" opacity="0"/>
+      <rect x="730" y="225" width="0" height="12" fill="#f39c12" rx="2" class="data-progress uop-progress"/>
+      
+      <!-- Flow arrows -->
+      <path d="M280,170 L300,170" stroke="url(#dataFlow)" stroke-width="4" marker-end="url(#flowArrow)" class="flow-path fetch-to-predecode" opacity="0"/>
+      <path d="M480,170 L500,170" stroke="url(#dataFlow)" stroke-width="4" marker-end="url(#flowArrow)" class="flow-path predecode-to-decode" opacity="0"/>
+      <path d="M700,170 L720,170" stroke="url(#dataFlow)" stroke-width="4" marker-end="url(#flowArrow)" class="flow-path decode-to-uop" opacity="0"/>
+    </g>
+    
+    <!-- Detailed instruction examples -->
+    <g class="instruction-examples" opacity="0">
+      <text x="110" y="320" fill="#fff" font-family="monospace" font-size="11" font-weight="bold">Example: Linked List Access</text>
+      <text x="110" y="340" fill="#4ecdc4" font-family="monospace" font-size="10">Raw: 48 8B 40 08 48 83 C0 08</text>
+      <text x="110" y="355" fill="#e67e22" font-family="monospace" font-size="10">Boundaries: [48 8B 40 08] [48 83 C0 08]</text>
+      <text x="110" y="370" fill="#9b59b6" font-family="monospace" font-size="10">Decoded: MOV RAX, [RAX+8] | ADD RAX, 8</text>
+      <text x="110" y="385" fill="#f39c12" font-family="monospace" font-size="10">μops: LOAD R1←[R2+8] | ADD R2←R2+8</text>
+    </g>
+  </g>
+
+  <!-- Layer 2: Backend Execution Detail (initially hidden) -->
+  <g class="backend-detail" opacity="0" transform="scale(1)">
+    <!-- Reorder Buffer -->
+    <rect x="100" y="340" width="200" height="80" fill="#34495e" stroke="#4ecdc4" stroke-width="2" rx="3"/>
+    <text x="110" y="360" fill="#4ecdc4" font-family="monospace" font-size="12" font-weight="bold">Reorder Buffer</text>
+    <text x="110" y="375" fill="#ecf0f1" font-family="monospace" font-size="10">224 entries</text>
+    <text x="110" y="390" fill="#ecf0f1" font-family="monospace" font-size="10">6-wide retire</text>
+    <text x="110" y="405" fill="#ecf0f1" font-family="monospace" font-size="10" class="rob-utilization">Usage: 45%</text>
+    
+    <!-- Reservation Stations -->
+    <g class="reservation-stations">
+      <!-- Integer RS -->
+      <rect x="340" y="340" width="140" height="70" fill="#34495e" stroke="#4ecdc4" stroke-width="2" rx="3"/>
+      <text x="350" y="360" fill="#4ecdc4" font-family="monospace" font-size="11" font-weight="bold">Integer RS</text>
+      <text x="350" y="375" fill="#ecf0f1" font-family="monospace" font-size="9">20 entries</text>
+      <text x="350" y="388" fill="#ecf0f1" font-family="monospace" font-size="9" class="int-rs-status">Ready: 3</text>
+      <text x="350" y="401" fill="#ecf0f1" font-family="monospace" font-size="9" class="int-rs-waiting">Wait: 2</text>
+      
+      <!-- FP RS -->
+      <rect x="500" y="340" width="140" height="70" fill="#34495e" stroke="#4ecdc4" stroke-width="2" rx="3"/>
+      <text x="510" y="360" fill="#4ecdc4" font-family="monospace" font-size="11" font-weight="bold">FP RS</text>
+      <text x="510" y="375" fill="#ecf0f1" font-family="monospace" font-size="9">20 entries</text>
+      <text x="510" y="388" fill="#ecf0f1" font-family="monospace" font-size="9" class="fp-rs-status">Ready: 1</text>
+      <text x="510" y="401" fill="#ecf0f1" font-family="monospace" font-size="9" class="fp-rs-waiting">Wait: 4</text>
+      
+      <!-- Vector RS -->
+      <rect x="660" y="340" width="140" height="70" fill="#34495e" stroke="#4ecdc4" stroke-width="2" rx="3"/>
+      <text x="670" y="360" fill="#4ecdc4" font-family="monospace" font-size="11" font-weight="bold">Vector RS</text>
+      <text x="670" y="375" fill="#ecf0f1" font-family="monospace" font-size="9">16 entries</text>
+      <text x="670" y="388" fill="#ecf0f1" font-family="monospace" font-size="9" class="vec-rs-status">Ready: 0</text>
+      <text x="670" y="401" fill="#ecf0f1" font-family="monospace" font-size="9" class="vec-rs-waiting">Wait: 1</text>
+    </g>
+    
+    <!-- Execution Units -->
+    <g class="execution-units">
+      <!-- ALU Units -->
+      <rect x="340" y="430" width="60" height="50" fill="#e74c3c" stroke="#fff" stroke-width="1" rx="3" class="alu-0"/>
+      <text x="350" y="450" fill="#fff" font-family="monospace" font-size="9">ALU0</text>
+      <text x="345" y="465" fill="#fff" font-family="monospace" font-size="8" class="alu-0-status">BUSY</text>
+      
+      <rect x="410" y="430" width="60" height="50" fill="#27ae60" stroke="#fff" stroke-width="1" rx="3" class="alu-1"/>
+      <text x="420" y="450" fill="#fff" font-family="monospace" font-size="9">ALU1</text>
+      <text x="420" y="465" fill="#fff" font-family="monospace" font-size="8" class="alu-1-status">IDLE</text>
+      
+      <!-- Load/Store Units -->
+      <rect x="500" y="430" width="60" height="50" fill="#9b59b6" stroke="#fff" stroke-width="1" rx="3" class="lsu-0"/>
+      <text x="508" y="450" fill="#fff" font-family="monospace" font-size="9">LSU0</text>
+      <text x="505" y="465" fill="#fff" font-family="monospace" font-size="8" class="lsu-0-status">LOAD</text>
+      
+      <rect x="570" y="430" width="60" height="50" fill="#9b59b6" stroke="#fff" stroke-width="1" rx="3" class="lsu-1"/>
+      <text x="578" y="450" fill="#fff" font-family="monospace" font-size="9">LSU1</text>
+      <text x="575" y="465" fill="#fff" font-family="monospace" font-size="8" class="lsu-1-status">IDLE</text>
+      
+      <!-- FP Units -->
+      <rect x="660" y="430" width="60" height="50" fill="#f39c12" stroke="#fff" stroke-width="1" rx="3" class="fpu-0"/>
+      <text x="670" y="450" fill="#fff" font-family="monospace" font-size="9">FPU0</text>
+      <text x="665" y="465" fill="#fff" font-family="monospace" font-size="8" class="fpu-0-status">IDLE</text>
+    </g>
+
+    <!-- Execution flow paths (animated) -->
+    <g class="execution-flow" opacity="0">
+      <path d="M410,380 L370,430" stroke="#4ecdc4" stroke-width="3" marker-end="url(#flowArrow)" class="dispatch-path int-dispatch"/>
+      <path d="M570,380 L530,430" stroke="#9b59b6" stroke-width="3" marker-end="url(#flowArrow)" class="dispatch-path load-dispatch"/>
+    </g>
+  </g>
+
+  <!-- Layer 3: Memory Hierarchy Detail (initially hidden) -->
+  <g class="memory-detail" opacity="0" transform="scale(1)">
+    <!-- L1 Data Cache -->
+    <rect x="100" y="680" width="180" height="80" fill="#2c3e50" stroke="#f39c12" stroke-width="2" rx="3"/>
+    <text x="110" y="700" fill="#f39c12" font-family="monospace" font-size="12" font-weight="bold">L1D Cache</text>
+    <text x="110" y="715" fill="#ecf0f1" font-family="monospace" font-size="10">48KB, 8-way</text>
+    <text x="110" y="730" fill="#ecf0f1" font-family="monospace" font-size="10">4 cycles</text>
+    <text x="110" y="745" fill="#ecf0f1" font-family="monospace" font-size="10" class="l1d-hit-rate">Hit: 85.2%</text>
+    
+    <!-- L2 Cache -->
+    <rect x="300" y="680" width="180" height="80" fill="#2c3e50" stroke="#f39c12" stroke-width="2" rx="3"/>
+    <text x="310" y="700" fill="#f39c12" font-family="monospace" font-size="12" font-weight="bold">L2 Cache</text>
+    <text x="310" y="715" fill="#ecf0f1" font-family="monospace" font-size="10">1.25MB, 10-way</text>
+    <text x="310" y="730" fill="#ecf0f1" font-family="monospace" font-size="10">12 cycles</text>
+    <text x="310" y="745" fill="#ecf0f1" font-family="monospace" font-size="10" class="l2-hit-rate">Hit: 45.8%</text>
+    
+    <!-- L3 Cache -->
+    <rect x="500" y="680" width="180" height="80" fill="#2c3e50" stroke="#f39c12" stroke-width="2" rx="3"/>
+    <text x="510" y="700" fill="#f39c12" font-family="monospace" font-size="12" font-weight="bold">L3 Cache</text>
+    <text x="510" y="715" fill="#ecf0f1" font-family="monospace" font-size="10">24MB, 12-way</text>
+    <text x="510" y="730" fill="#ecf0f1" font-family="monospace" font-size="10">42 cycles</text>
+    <text x="510" y="745" fill="#ecf0f1" font-family="monospace" font-size="10" class="l3-hit-rate">Hit: 78.1%</text>
+    
+    <!-- Memory -->
+    <rect x="700" y="680" width="180" height="80" fill="#2c3e50" stroke="#e74c3c" stroke-width="2" rx="3"/>
+    <text x="710" y="700" fill="#e74c3c" font-family="monospace" font-size="12" font-weight="bold">Main Memory</text>
+    <text x="710" y="715" fill="#ecf0f1" font-family="monospace" font-size="10">DDR5-4800</text>
+    <text x="710" y="730" fill="#ecf0f1" font-family="monospace" font-size="10">~300 cycles</text>
+    <text x="710" y="745" fill="#ecf0f1" font-family="monospace" font-size="10" class="mem-bandwidth">BW: 12.5GB/s</text>
+
+    <!-- Cache miss flow paths -->
+    <g class="cache-flow" opacity="0">
+      <path d="M280,720 L300,720" stroke="#f39c12" stroke-width="4" marker-end="url(#flowArrow)" class="l1-to-l2-miss"/>
+      <path d="M480,720 L500,720" stroke="#f39c12" stroke-width="4" marker-end="url(#flowArrow)" class="l2-to-l3-miss"/>
+      <path d="M680,720 L700,720" stroke="#e74c3c" stroke-width="4" marker-end="url(#flowArrow)" class="l3-to-mem-miss"/>
+    </g>
+  </g>
+
+  <!-- Layer 4: Execution Highlighting (dynamic overlays) -->
+  <g class="execution-highlights" opacity="0">
+    <!-- Current instruction highlight -->
+    <rect x="95" y="135" width="190" height="70" fill="url(#executionGlow)" rx="5" class="current-fetch-highlight"/>
+    
+    <!-- Active execution unit highlights -->
+    <circle cx="370" cy="455" r="35" fill="none" stroke="#ff6b6b" stroke-width="3" opacity="0" class="alu-active-ring"/>
+    <circle cx="530" cy="455" r="35" fill="none" stroke="#9b59b6" stroke-width="3" opacity="0" class="lsu-active-ring"/>
+    
+    <!-- Cache access highlights -->
+    <rect x="95" y="675" width="190" height="90" fill="rgba(243, 156, 18, 0.2)" rx="5" opacity="0" class="cache-access-highlight"/>
+  </g>
+
+  <!-- Layer 5: Performance Counters and Stats (dynamic) -->
+  <g class="performance-overlay" opacity="0">
+    <rect x="950" y="100" width="350" height="200" fill="rgba(0, 0, 0, 0.8)" stroke="#4ecdc4" stroke-width="1" rx="5"/>
+    <text x="970" y="125" fill="#4ecdc4" font-family="monospace" font-size="14" font-weight="bold">Live Performance Counters</text>
+    
+    <text x="970" y="150" fill="#ecf0f1" font-family="monospace" font-size="11">Cycle:</text>
+    <text x="1020" y="150" fill="#ffd700" font-family="monospace" font-size="11" class="cycle-counter">1,247</text>
+    
+    <text x="970" y="165" fill="#ecf0f1" font-family="monospace" font-size="11">IPC:</text>
+    <text x="1020" y="165" fill="#2ecc71" font-family="monospace" font-size="11" class="ipc-counter">2.34</text>
+    
+    <text x="970" y="180" fill="#ecf0f1" font-family="monospace" font-size="11">ROB Usage:</text>
+    <text x="1080" y="180" fill="#ff6b6b" font-family="monospace" font-size="11" class="rob-usage">101/224</text>
+    
+    <text x="970" y="195" fill="#ecf0f1" font-family="monospace" font-size="11">Cache Misses:</text>
+    <text x="1080" y="195" fill="#e74c3c" font-family="monospace" font-size="11" class="cache-misses">47</text>
+    
+    <text x="970" y="210" fill="#ecf0f1" font-family="monospace" font-size="11">Branch Misp:</text>
+    <text x="1080" y="210" fill="#f39c12" font-family="monospace" font-size="11" class="branch-misses">3</text>
+    
+    <text x="970" y="235" fill="#ecf0f1" font-family="monospace" font-size="11">Instructions:</text>
+    <text x="1080" y="235" fill="#3498db" font-family="monospace" font-size="11" class="inst-counter">2,913</text>
+    
+    <text x="970" y="280" fill="#ecf0f1" font-family="monospace" font-size="10" font-weight="bold">Current Operation:</text>
+    <text x="970" y="295" fill="#ffd700" font-family="monospace" font-size="10" class="current-operation">LOAD current->data</text>
+  </g>
+
+  <!-- Zoom regions (invisible rectangles for targeting) -->
+  <g class="zoom-targets" opacity="0">
+    <rect x="80" y="100" width="1240" height="180" class="zoom-frontend" data-zoom="frontend"/>
+    <rect x="80" y="300" width="1240" height="320" class="zoom-backend" data-zoom="backend"/>
+    <rect x="80" y="640" width="1240" height="280" class="zoom-memory" data-zoom="memory"/>
+    <rect x="340" y="340" width="460" height="140" class="zoom-execution-units" data-zoom="execution"/>
+    <rect x="100" y="680" width="780" height="80" class="zoom-cache-hierarchy" data-zoom="cache"/>
+  </g>
+</svg>

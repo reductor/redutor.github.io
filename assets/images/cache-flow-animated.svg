@@ -1,0 +1,210 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg" class="svg-graphic cache-flow-animated-graphic" id="cache-flow-animated-svg">
+  <defs>
+    <!-- Cache line fill patterns -->
+    <pattern id="cacheLinePattern" patternUnits="userSpaceOnUse" width="20" height="4">
+      <rect width="20" height="4" fill="#34495e"/>
+      <rect width="18" height="2" x="1" y="1" fill="#4ecdc4" opacity="0.6"/>
+    </pattern>
+    
+    <!-- Miss pattern -->
+    <pattern id="cacheMissPattern" patternUnits="userSpaceOnUse" width="20" height="4">
+      <rect width="20" height="4" fill="#34495e"/>
+      <rect width="18" height="2" x="1" y="1" fill="#e74c3c" opacity="0.8"/>
+    </pattern>
+    
+    <!-- Data flow gradients -->
+    <linearGradient id="dataTransfer" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#4ecdc4;stop-opacity:0"/>
+      <stop offset="50%" style="stop-color:#4ecdc4;stop-opacity:1"/>
+      <stop offset="100%" style="stop-color:#4ecdc4;stop-opacity:0"/>
+    </linearGradient>
+    
+    <!-- Flow arrows -->
+    <marker id="dataArrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <polygon points="0,0 8,3 0,6" fill="#4ecdc4"/>
+    </marker>
+    
+    <marker id="missArrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <polygon points="0,0 8,3 0,6" fill="#e74c3c"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect x="0" y="0" width="1200" height="800" fill="#1a1a1a"/>
+  
+  <!-- Title -->
+  <text x="50" y="40" fill="#fff" font-family="monospace" font-size="18" font-weight="bold">Cache Hierarchy: Linked List Traversal</text>
+  <text x="50" y="60" fill="#bdc3c7" font-family="monospace" font-size="12">Address Pattern: 0x7fff8000 → 0x7fff8008 → 0x7fff8010... (random access)</text>
+
+  <!-- CPU Core (simplified) -->
+  <rect x="50" y="100" width="200" height="120" fill="#2c3e50" stroke="#3498db" stroke-width="2" rx="5"/>
+  <text x="60" y="125" fill="#3498db" font-family="monospace" font-size="14" font-weight="bold">CPU Core</text>
+  <text x="60" y="145" fill="#ecf0f1" font-family="monospace" font-size="11">Load/Store Unit</text>
+  <text x="60" y="160" fill="#ecf0f1" font-family="monospace" font-size="11">Address: 0x7fff8008</text>
+  <text x="60" y="175" fill="#ecf0f1" font-family="monospace" font-size="11">Operation: LD R1, [R2+8]</text>
+  <rect x="60" y="185" width="180" height="15" fill="#34495e" rx="2"/>
+  <rect x="60" y="185" width="0" height="15" fill="#e74c3c" rx="2" class="load-progress"/>
+  <text x="60" y="215" fill="#e74c3c" font-family="monospace" font-size="10" class="load-status">Waiting for data...</text>
+
+  <!-- L1 Data Cache -->
+  <rect x="300" y="100" width="250" height="280" fill="#2c3e50" stroke="#4ecdc4" stroke-width="2" rx="5"/>
+  <text x="310" y="125" fill="#4ecdc4" font-family="monospace" font-size="14" font-weight="bold">L1 Data Cache</text>
+  <text x="310" y="145" fill="#ecf0f1" font-family="monospace" font-size="11">48KB, 8-way set associative</text>
+  <text x="310" y="160" fill="#ecf0f1" font-family="monospace" font-size="11">64-byte cache lines</text>
+  <text x="310" y="175" fill="#ecf0f1" font-family="monospace" font-size="11" class="l1-hit-rate">Hit Rate: 75.2%</text>
+  
+  <!-- L1 Cache Sets (showing specific sets) -->
+  <g class="l1-cache-sets">
+    <text x="310" y="200" fill="#f39c12" font-family="monospace" font-size="10" font-weight="bold">Set 32 (target address):</text>
+    
+    <!-- Way 0 -->
+    <rect x="320" y="210" width="200" height="18" fill="url(#cacheMissPattern)" stroke="#e74c3c" stroke-width="1" class="cache-line way-0"/>
+    <text x="325" y="223" fill="#ecf0f1" font-family="monospace" font-size="9">Way 0: Tag 0x1FFF | INVALID</text>
+    
+    <!-- Way 1 -->
+    <rect x="320" y="235" width="200" height="18" fill="url(#cacheLinePattern)" stroke="#4ecdc4" stroke-width="1" class="cache-line way-1"/>
+    <text x="325" y="248" fill="#ecf0f1" font-family="monospace" font-size="9">Way 1: Tag 0x1FFE | Valid | LRU=2</text>
+    
+    <!-- Way 2-7 (abbreviated) -->
+    <rect x="320" y="260" width="200" height="18" fill="url(#cacheLinePattern)" stroke="#4ecdc4" stroke-width="1" class="cache-line way-2"/>
+    <text x="325" y="273" fill="#ecf0f1" font-family="monospace" font-size="9">Way 2-7: Other valid lines...</text>
+    
+    <!-- Miss indicator -->
+    <circle cx="535" cy="219" r="8" fill="none" stroke="#e74c3c" stroke-width="2" class="l1-miss-indicator" opacity="0"/>
+    <text x="550" y="224" fill="#e74c3c" font-family="monospace" font-size="10" font-weight="bold" class="miss-label" opacity="0">MISS!</text>
+  </g>
+
+  <!-- L2 Cache -->
+  <rect x="600" y="100" width="280" height="400" fill="#2c3e50" stroke="#f39c12" stroke-width="2" rx="5"/>
+  <text x="610" y="125" fill="#f39c12" font-family="monospace" font-size="14" font-weight="bold">L2 Cache</text>
+  <text x="610" y="145" fill="#ecf0f1" font-family="monospace" font-size="11">1.25MB, 10-way set associative</text>
+  <text x="610" y="160" fill="#ecf0f1" font-family="monospace" font-size="11">64-byte cache lines</text>
+  <text x="610" y="175" fill="#ecf0f1" font-family="monospace" font-size="11" class="l2-hit-rate">Hit Rate: 45.8%</text>
+  
+  <!-- L2 Cache visualization -->
+  <g class="l2-cache-detail">
+    <text x="610" y="200" fill="#f39c12" font-family="monospace" font-size="10" font-weight="bold">Set 128 lookup:</text>
+    
+    <!-- L2 ways showing search -->
+    <rect x="620" y="215" width="240" height="20" fill="#34495e" stroke="#f39c12" stroke-width="1" class="l2-search-bar"/>
+    <rect x="620" y="215" width="0" height="20" fill="#f39c12" rx="2" class="l2-search-progress"/>
+    <text x="630" y="230" fill="#ecf0f1" font-family="monospace" font-size="9" class="l2-search-status">Searching ways 0-9...</text>
+    
+    <!-- Found entry -->
+    <rect x="620" y="250" width="240" height="18" fill="url(#cacheLinePattern)" stroke="#2ecc71" stroke-width="2" class="l2-hit-line" opacity="0"/>
+    <text x="625" y="263" fill="#2ecc71" font-family="monospace" font-size="9" class="l2-hit-text" opacity="0">Way 4: Tag 0x1FFF | Valid | Data Ready</text>
+    
+    <!-- Data preparation -->
+    <text x="610" y="285" fill="#ecf0f1" font-family="monospace" font-size="10">Data Transfer:</text>
+    <rect x="620" y="295" width="240" height="15" fill="#34495e" rx="2"/>
+    <rect x="620" y="295" width="0" height="15" fill="#2ecc71" rx="2" class="l2-transfer-progress"/>
+    <text x="625" y="325" fill="#2ecc71" font-family="monospace" font-size="9" class="transfer-status">64 bytes → L1 Cache</text>
+    
+    <!-- Cache coherency info -->
+    <text x="610" y="350" fill="#9b59b6" font-family="monospace" font-size="10" font-weight="bold">MESI Protocol:</text>
+    <text x="620" y="365" fill="#ecf0f1" font-family="monospace" font-size="9">State: Modified → Shared</text>
+    <text x="620" y="380" fill="#ecf0f1" font-family="monospace" font-size="9">Coherency broadcast sent</text>
+    <text x="620" y="395" fill="#ecf0f1" font-family="monospace" font-size="9" class="coherency-latency">Latency: +2 cycles</text>
+  </g>
+
+  <!-- L3 Cache (showing it exists but not accessed) -->
+  <rect x="920" y="100" width="230" height="200" fill="#34495e" stroke="#7f8c8d" stroke-width="2" rx="5" opacity="0.5"/>
+  <text x="930" y="125" fill="#7f8c8d" font-family="monospace" font-size="14" font-weight="bold">L3 Cache</text>
+  <text x="930" y="145" fill="#95a5a6" font-family="monospace" font-size="11">24MB, 12-way</text>
+  <text x="930" y="160" fill="#95a5a6" font-family="monospace" font-size="11">Not accessed</text>
+  <text x="930" y="175" fill="#95a5a6" font-family="monospace" font-size="11">(L2 hit)</text>
+
+  <!-- Memory subsystem (not accessed) -->
+  <rect x="920" y="320" width="230" height="150" fill="#34495e" stroke="#7f8c8d" stroke-width="2" rx="5" opacity="0.3"/>
+  <text x="930" y="345" fill="#7f8c8d" font-family="monospace" font-size="14" font-weight="bold">Main Memory</text>
+  <text x="930" y="365" fill="#95a5a6" font-family="monospace" font-size="11">DDR5-4800</text>
+  <text x="930" y="380" fill="#95a5a6" font-family="monospace" font-size="11">Not accessed</text>
+
+  <!-- Data flow paths -->
+  <g class="data-flow-paths" opacity="0">
+    <!-- CPU to L1 request -->
+    <path d="M250,160 L300,160" stroke="#e74c3c" stroke-width="4" marker-end="url(#missArrow)" class="cpu-to-l1-request"/>
+    
+    <!-- L1 to L2 miss request -->
+    <path d="M550,220 L600,220" stroke="#f39c12" stroke-width="4" marker-end="url(#dataArrow)" class="l1-to-l2-request"/>
+    
+    <!-- L2 to L1 data return -->
+    <path d="M600,280 L550,280" stroke="#2ecc71" stroke-width="4" marker-end="url(#dataArrow)" class="l2-to-l1-data" opacity="0"/>
+    
+    <!-- L1 to CPU data return -->
+    <path d="M300,190 L250,190" stroke="#2ecc71" stroke-width="4" marker-end="url(#dataArrow)" class="l1-to-cpu-data" opacity="0"/>
+  </g>
+
+  <!-- Performance impact visualization -->
+  <g class="performance-impact-viz">
+    <rect x="50" y="250" width="500" height="200" fill="rgba(0,0,0,0.8)" stroke="#e74c3c" stroke-width="2" rx="5"/>
+    <text x="70" y="275" fill="#e74c3c" font-family="monospace" font-size="14" font-weight="bold">Performance Impact Analysis</text>
+    
+    <!-- Timeline -->
+    <text x="70" y="300" fill="#ecf0f1" font-family="monospace" font-size="11">Execution Timeline:</text>
+    
+    <!-- Cycle visualization -->
+    <rect x="70" y="310" width="460" height="25" fill="#34495e" rx="3"/>
+    
+    <!-- CPU stall period -->
+    <rect x="70" y="315" width="100" height="15" fill="#27ae60" rx="2"/>
+    <text x="75" y="326" fill="#fff" font-family="monospace" font-size="8">Normal execution</text>
+    
+    <!-- Cache miss stall -->
+    <rect x="170" y="315" width="200" height="15" fill="#e74c3c" rx="2"/>
+    <text x="175" y="326" fill="#fff" font-family="monospace" font-size="8">L1 miss → L2 access (12 cycles)</text>
+    
+    <!-- Recovery -->
+    <rect x="370" y="315" width="160" height="15" fill="#f39c12" rx="2"/>
+    <text x="375" y="326" fill="#fff" font-family="monospace" font-size="8">Data available + prefetch</text>
+    
+    <!-- Metrics -->
+    <text x="70" y="355" fill="#ecf0f1" font-family="monospace" font-size="11">Impact Metrics:</text>
+    <text x="70" y="375" fill="#e74c3c" font-family="monospace" font-size="10">• Stall Duration: 12 cycles</text>
+    <text x="70" y="390" fill="#e74c3c" font-family="monospace" font-size="10">• IPC Drop: 3.2 → 0.8 → 2.9</text>
+    <text x="70" y="405" fill="#f39c12" font-family="monospace" font-size="10">• Prefetcher Activated: Next 2 cache lines</text>
+    <text x="70" y="420" fill="#2ecc71" font-family="monospace" font-size="10">• Recovery Time: 3 cycles</text>
+    <text x="70" y="435" fill="#3498db" font-family="monospace" font-size="10">• Net Penalty: ~8 cycles vs sequential access</text>
+  </g>
+
+  <!-- Cache optimization hint -->
+  <g class="optimization-hint" opacity="0">
+    <rect x="50" y="480" width="500" height="120" fill="rgba(52, 152, 219, 0.1)" stroke="#3498db" stroke-width="2" rx="5"/>
+    <text x="70" y="505" fill="#3498db" font-family="monospace" font-size="12" font-weight="bold">Optimization Opportunity</text>
+    <text x="70" y="525" fill="#ecf0f1" font-family="monospace" font-size="10">🎯 Problem: Random memory access pattern in linked list</text>
+    <text x="70" y="540" fill="#ecf0f1" font-family="monospace" font-size="10">⚡ Solution: Consider data structure alternatives:</text>
+    <text x="90" y="555" fill="#2ecc71" font-family="monospace" font-size="9">• Array-based implementation (+80% cache hits)</text>
+    <text x="90" y="570" fill="#2ecc71" font-family="monospace" font-size="9">• Memory pool allocation (spatial locality)</text>
+    <text x="90" y="585" fill="#2ecc71" font-family="monospace" font-size="9">• Prefetch hints: __builtin_prefetch(current->next)</text>
+  </g>
+
+  <!-- Address translation complexity (TLB interaction) -->
+  <g class="tlb-interaction" opacity="0">
+    <rect x="600" y="520" width="280" height="180" fill="rgba(155, 89, 182, 0.1)" stroke="#9b59b6" stroke-width="2" rx="5"/>
+    <text x="620" y="545" fill="#9b59b6" font-family="monospace" font-size="12" font-weight="bold">TLB &amp; Address Translation</text>
+    
+    <text x="620" y="570" fill="#ecf0f1" font-family="monospace" font-size="10">Virtual Address: 0x7fff8008</text>
+    <text x="620" y="585" fill="#ecf0f1" font-family="monospace" font-size="10">Page: 0x7fff8000 (4KB aligned)</text>
+    
+    <!-- TLB lookup -->
+    <text x="620" y="605" fill="#f39c12" font-family="monospace" font-size="10">L1 TLB Lookup:</text>
+    <rect x="630" y="615" width="200" height="15" fill="#34495e" rx="2"/>
+    <rect x="630" y="615" width="200" height="15" fill="#2ecc71" rx="2" class="tlb-hit-bar"/>
+    <text x="635" y="640" fill="#2ecc71" font-family="monospace" font-size="9">✓ Hit! Physical: 0x12340008</text>
+    
+    <text x="620" y="660" fill="#ecf0f1" font-family="monospace" font-size="10">Translation Cost: 0 cycles (TLB hit)</text>
+    <text x="620" y="675" fill="#95a5a6" font-family="monospace" font-size="9">Note: Random access → potential TLB pressure</text>
+    <text x="620" y="690" fill="#95a5a6" font-family="monospace" font-size="9">Large datasets may cause TLB misses (+100 cycles)</text>
+  </g>
+
+  <!-- Real-time cycle counter -->
+  <g class="cycle-display">
+    <rect x="920" y="520" width="230" height="80" fill="rgba(0,0,0,0.9)" stroke="#ffd700" stroke-width="2" rx="5"/>
+    <text x="940" y="545" fill="#ffd700" font-family="monospace" font-size="14" font-weight="bold">Execution State</text>
+    <text x="940" y="565" fill="#ecf0f1" font-family="monospace" font-size="11">Cycle:</text>
+    <text x="990" y="565" fill="#ffd700" font-family="monospace" font-size="11" class="cycle-counter">1,259</text>
+    <text x="940" y="580" fill="#ecf0f1" font-family="monospace" font-size="11">Phase:</text>
+    <text x="990" y="580" fill="#4ecdc4" font-family="monospace" font-size="11" class="execution-phase">L2 Transfer</text>
+  </g>
+</svg>

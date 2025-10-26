@@ -1,0 +1,553 @@
+/* Scrollytelling Page Styles */
+
+/* Global styles for scrollytelling page */
+.scrollytelling-page {
+  overflow-x: hidden;
+}
+
+/* Smooth scrolling improvements */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Performance optimizations during scrolling */
+body.scrolling * {
+  pointer-events: none;
+}
+
+body.scrolling .svg-graphic {
+  will-change: transform, opacity;
+}
+
+/* Main wrapper for scrollytelling layout */
+.scrolly-wrapper {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+}
+
+/* Fixed visualization container */
+.fixed-visual {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 1;
+  background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 50%, #16213e 100%);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Zoom container for smooth transitions */
+.zoom-container {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform-origin: center center;
+  transition: transform 1s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  /* Prevent layout shifts during loading */
+  contain: layout style;
+}
+
+/* Scrollable content sections */
+.scroll-content {
+  position: relative;
+  z-index: 2;
+  background: transparent;
+  margin-top: 100vh; /* Start after the first viewport */
+}
+
+/* Content sections */
+.story-section {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 2rem;
+  position: relative;
+}
+
+.content-panel {
+  max-width: 500px;
+  background: rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  padding: 2rem;
+  margin-right: 5%;
+  color: white;
+  opacity: 0;
+  transform: translateX(50px);
+  transition: all 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.content-panel.active {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.content-panel h2 {
+  color: #00d4ff;
+  font-size: 1.8rem;
+  margin-bottom: 1rem;
+  font-weight: 600;
+}
+
+.content-panel h3 {
+  color: #00ff88;
+  font-size: 1.3rem;
+  margin: 1.5rem 0 0.8rem 0;
+  font-weight: 500;
+}
+
+.content-panel p {
+  line-height: 1.6;
+  margin-bottom: 1rem;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.content-panel ul {
+  list-style: none;
+  padding: 0;
+}
+
+.content-panel li {
+  padding: 0.3rem 0;
+  position: relative;
+  padding-left: 1.5rem;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.content-panel li:before {
+  content: "•";
+  position: absolute;
+  left: 0;
+  color: #00d4ff;
+  font-weight: bold;
+  font-size: 1.2em;
+}
+
+/* Code block styling for dark theme */
+.content-panel pre,
+.content-panel code {
+  background-color: #1e1e1e;
+  color: #d4d4d4;
+  border: 1px solid #444;
+  font-family: 'Courier New', Courier, monospace;
+}
+
+.content-panel pre {
+  padding: 1rem;
+  border-radius: 8px;
+  overflow-x: auto;
+  margin: 1rem 0;
+  background: linear-gradient(135deg, #1e1e1e 0%, #2a2a2a 100%);
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.content-panel code {
+  padding: 2px 6px;
+  border-radius: 4px;
+  background-color: #2a2a2a;
+  color: #e6e6e6;
+  font-size: 0.9em;
+}
+
+.content-panel pre code {
+  background: none;
+  border: none;
+  padding: 0;
+  color: inherit;
+  font-size: inherit;
+}
+
+/* Syntax highlighting for specific elements */
+.content-panel pre .comment {
+  color: #6a9955;
+  font-style: italic;
+}
+
+.content-panel pre .keyword {
+  color: #569cd6;
+  font-weight: bold;
+}
+
+.content-panel pre .string {
+  color: #ce9178;
+}
+
+.content-panel pre .number {
+  color: #b5cea8;
+}
+
+.content-panel pre .operator {
+  color: #d4d4d4;
+}
+
+/* SVG Graphics Base Styles */
+.svg-graphic {
+  opacity: 0;
+  transition: opacity 0.8s ease-in-out, transform 0.6s ease-in-out;
+  transform-origin: center center;
+  flex-shrink: 0;
+  margin: auto;
+  /* Allow JavaScript positioning for motherboard */
+  position: static;
+}
+
+/* Ensure motherboard is visible by default for testing */
+.svg-graphic#motherboard-svg {
+  opacity: 1;
+}
+
+.svg-graphic.active {
+  opacity: 1;
+}
+
+/* Motherboard SVG - True 1:1 metric scale display */
+.motherboard-graphic {
+  width: 60vw;
+  height: auto;
+  max-width: 700px;
+  min-width: 300px;
+}
+
+.motherboard-graphic svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.motherboard-graphic.zoomed {
+  transform: scale(1.5);
+  width: 80vw;
+  max-width: 1000px;
+}
+
+/* CPU Graphics */
+.cpu-graphic {
+  width: 40vw;
+  height: auto;
+  max-width: 500px;
+  min-width: 300px;
+}
+
+.cpu-graphic.zoomed {
+  transform: scale(1.8);
+  width: 60vw;
+  max-width: 700px;
+}
+
+/* Core Graphics */
+.core-graphic {
+  width: 35vw;
+  height: auto;
+  max-width: 400px;
+  min-width: 250px;
+}
+
+.core-graphic.zoomed {
+  transform: scale(2.5);
+  width: 55vw;
+  max-width: 600px;
+}
+
+/* Component highlights */
+.component-highlight {
+  fill: rgba(0, 212, 255, 0.3);
+  stroke: #00d4ff;
+  stroke-width: 2;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+.component-highlight.active {
+  opacity: 1;
+}
+
+/* Glow effects */
+.glow {
+  filter: drop-shadow(0 0 10px rgba(0, 212, 255, 0.6));
+}
+
+.pulse {
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 0.6;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* Data flow animations */
+.data-flow {
+  stroke: #00ff88;
+  stroke-width: 3;
+  stroke-dasharray: 10, 5;
+  animation: flow 2s linear infinite;
+  opacity: 0;
+}
+
+.data-flow.active {
+  opacity: 1;
+}
+
+@keyframes flow {
+  0% {
+    stroke-dashoffset: 0;
+  }
+  100% {
+    stroke-dashoffset: -15;
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .story-section {
+    justify-content: center;
+    padding: 1rem;
+  }
+  
+  .content-panel {
+    max-width: 90%;
+    margin-right: 0;
+    padding: 1.5rem;
+  }
+  
+  .content-panel h2 {
+    font-size: 1.5rem;
+  }
+  
+  .content-panel h3 {
+    font-size: 1.2rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .content-panel {
+    padding: 1rem;
+  }
+  
+  .content-panel h2 {
+    font-size: 1.3rem;
+  }
+}
+
+/* Loading state */
+.loading {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: #00d4ff;
+  font-size: 1.2rem;
+}
+
+.loading::after {
+  content: '';
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  border: 2px solid #00d4ff;
+  border-radius: 50%;
+  border-top: 2px solid transparent;
+  animation: spin 1s linear infinite;
+  margin-left: 10px;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Enhanced Animation Styles for Dynamic Scrollytelling */
+
+/* Enhanced SVG layer animations */
+.svg-graphic g {
+  transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+/* Execution highlighting animations */
+.execution-highlights rect,
+.execution-highlights circle {
+  animation: executionPulse 2s infinite ease-in-out;
+}
+
+@keyframes executionPulse {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 0.8; }
+}
+
+/* Flow path animations */
+.flow-path,
+.instruction-flow path,
+.cache-flow path {
+  stroke-dasharray: 10, 5;
+  animation: flowAnimation 3s linear infinite;
+}
+
+@keyframes flowAnimation {
+  0% { stroke-dashoffset: 15; }
+  100% { stroke-dashoffset: 0; }
+}
+
+/* Performance counter animations */
+.performance-overlay text {
+  animation: counterUpdate 1s ease-in-out infinite alternate;
+}
+
+@keyframes counterUpdate {
+  0% { fill-opacity: 0.8; }
+  100% { fill-opacity: 1; }
+}
+
+/* Progressive reveal animations */
+.frontend-detail,
+.backend-detail,
+.memory-detail,
+.execution-detail,
+.cache-interaction,
+.speculation-detail,
+.instruction-examples {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+.frontend-detail.revealed,
+.backend-detail.revealed,
+.memory-detail.revealed,
+.execution-detail.revealed,
+.cache-interaction.revealed,
+.speculation-detail.revealed,
+.instruction-examples.revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Execution unit state animations */
+.alu-unit,
+.lsu-unit,
+.branch-unit {
+  transition: all 0.3s ease-out;
+}
+
+.alu-unit.active {
+  filter: drop-shadow(0 0 10px #27ae60);
+  transform: scale(1.05);
+}
+
+.lsu-unit.active {
+  filter: drop-shadow(0 0 10px #9b59b6);
+  transform: scale(1.05);
+}
+
+.branch-unit.active {
+  filter: drop-shadow(0 0 10px #e67e22);
+  transform: scale(1.05);
+}
+
+/* Pipeline stage highlighting */
+.pipeline-stages rect {
+  transition: all 0.3s ease-out;
+}
+
+.fetch-stage.active { filter: drop-shadow(0 0 15px #3498db); }
+.decode-stage.active { filter: drop-shadow(0 0 15px #e67e22); }
+.rename-stage.active { filter: drop-shadow(0 0 15px #9b59b6); }
+.dispatch-stage.active { filter: drop-shadow(0 0 15px #f39c12); }
+.execute-stage.active { filter: drop-shadow(0 0 15px #27ae60); }
+.retire-stage.active { filter: drop-shadow(0 0 15px #e74c3c); }
+
+/* Cache miss indication animations */
+.cache-miss-indicator {
+  animation: cacheMissAlert 0.8s infinite ease-in-out;
+}
+
+@keyframes cacheMissAlert {
+  0%, 100% { opacity: 0; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.3); }
+}
+
+/* Memory access progress animations */
+.memory-access-progress,
+.alu-0-progress,
+.lsu-0-progress,
+.branch-progress,
+.data-progress {
+  animation: progressFill 3s ease-out infinite;
+}
+
+/* Data block styling */
+.data-block {
+  transition: opacity 0.5s ease-out;
+}
+
+.raw-progress { fill: #4ecdc4; }
+.predecode-progress { fill: #e67e22; }
+.decode-progress { fill: #9b59b6; }
+.uop-progress { fill: #f39c12; }
+
+@keyframes progressFill {
+  0% { width: 0%; }
+  70% { width: 100%; }
+  100% { width: 100%; }
+}
+
+/* Instruction bubble animations */
+.instruction-1,
+.instruction-2,
+.instruction-3,
+.instruction-4 {
+  transition: transform 2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* Timeline progress animation */
+.timeline-progress {
+  animation: timelineAdvance 5s linear infinite;
+}
+
+@keyframes timelineAdvance {
+  0% { width: 0%; }
+  100% { width: 100%; }
+}
+
+/* Zoom transition effects */
+.zoom-frontend,
+.zoom-backend,
+.zoom-memory,
+.zoom-execution-units,
+.zoom-cache-hierarchy {
+  cursor: pointer;
+  transition: opacity 0.3s ease-out;
+}
+
+.zoom-frontend:hover,
+.zoom-backend:hover,
+.zoom-memory:hover {
+  opacity: 0.1;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* Enhanced graphic specific styles */
+.execution-animated-graphic {
+  max-width: 100vw;
+  max-height: 95vh;
+  transform-origin: center center;
+}
+
+.pipeline-flow-graphic {
+  max-width: 100vw;
+  max-height: 90vh;
+  transform-origin: center center;
+}

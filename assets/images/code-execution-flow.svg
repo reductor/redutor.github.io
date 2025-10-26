@@ -1,0 +1,251 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 1400 1200" xmlns="http://www.w3.org/2000/svg" class="svg-graphic code-flow-graphic" id="code-flow-svg">
+  <!-- Code Example Section -->
+  <g class="code-section">
+    <rect x="50" y="50" width="1300" height="200" fill="#1e1e1e" stroke="#007acc" stroke-width="2" rx="8"/>
+    <text x="700" y="80" text-anchor="middle" fill="#007acc" font-family="monospace" font-size="16" font-weight="bold">Linked List Traversal Example</text>
+    
+    <!-- C Code -->
+    <g class="c-code" id="c-code-block">
+      <text x="70" y="110" fill="#569cd6" font-family="monospace" font-size="12">struct Node* find_value(struct Node* head, int target) {</text>
+      <text x="90" y="130" fill="#569cd6" font-family="monospace" font-size="12">struct Node* current = head;</text>
+      <text x="90" y="150" fill="#569cd6" font-family="monospace" font-size="12">while (current != NULL) {</text>
+      <text x="110" y="170" fill="#ffd700" font-family="monospace" font-size="12" id="hot-line">if (current-&gt;data == target) return current;</text>
+      <text x="110" y="190" fill="#569cd6" font-family="monospace" font-size="12">current = current-&gt;next;</text>
+      <text x="90" y="210" fill="#569cd6" font-family="monospace" font-size="12">}</text>
+      <text x="90" y="230" fill="#569cd6" font-family="monospace" font-size="12">return NULL;</text>
+      <text x="70" y="250" fill="#569cd6" font-family="monospace" font-size="12">}</text>
+    </g>
+    
+    <!-- Assembly Code (initially hidden) -->
+    <g class="assembly-code" id="assembly-code-block" opacity="0">
+      <text x="400" y="110" fill="#ce9178" font-family="monospace" font-size="11">find_value:</text>
+      <text x="420" y="130" fill="#ce9178" font-family="monospace" font-size="11">mov    rax, rdi        ; current = head</text>
+      <text x="420" y="150" fill="#ce9178" font-family="monospace" font-size="11">test   rax, rax        ; if (current == NULL)</text>
+      <text x="420" y="170" fill="#ce9178" font-family="monospace" font-size="11">je     .L_null         ; jump to return NULL</text>
+      <text x="400" y="190" fill="#ffd700" font-family="monospace" font-size="11">.L_loop:</text>
+      <text x="420" y="210" fill="#ffd700" font-family="monospace" font-size="11">cmp    DWORD PTR [rax], esi  ; compare data with target</text>
+      <text x="420" y="230" fill="#ffd700" font-family="monospace" font-size="11">je     .L_found              ; if equal, jump to found</text>
+      <text x="420" y="250" fill="#ce9178" font-family="monospace" font-size="11">mov    rax, QWORD PTR [rax+8] ; current = current-&gt;next</text>
+    </g>
+    
+    <!-- Micro-ops (initially hidden) -->
+    <g class="microops-code" id="microops-code-block" opacity="0">
+      <text x="750" y="110" fill="#4ec9b0" font-family="monospace" font-size="10">μop Stream (Hot Loop):</text>
+      <text x="770" y="130" fill="#4ec9b0" font-family="monospace" font-size="10">1. LOAD   r1, [rax+0]     ; Load current-&gt;data</text>
+      <text x="770" y="150" fill="#4ec9b0" font-family="monospace" font-size="10">2. CMP    r1, esi         ; Compare with target</text>
+      <text x="770" y="170" fill="#ffd700" font-family="monospace" font-size="10">3. JE     .found          ; Conditional branch</text>
+      <text x="770" y="190" fill="#4ec9b0" font-family="monospace" font-size="10">4. LOAD   rax, [rax+8]    ; Load current-&gt;next</text>
+      <text x="770" y="210" fill="#4ec9b0" font-family="monospace" font-size="10">5. TEST   rax, rax        ; Check for NULL</text>
+      <text x="770" y="230" fill="#4ec9b0" font-family="monospace" font-size="10">6. JNE    .loop           ; Loop back if not NULL</text>
+    </g>
+  </g>
+
+  <!-- Pipeline Visualization -->
+  <g class="pipeline-viz">
+    <!-- Fetch Stage -->
+    <rect x="50" y="300" width="1300" height="80" fill="#2c3e50" stroke="#3498db" stroke-width="2" rx="5"/>
+    <text x="700" y="325" text-anchor="middle" fill="#3498db" font-family="monospace" font-size="14" font-weight="bold">Instruction Fetch &amp; Branch Prediction</text>
+    
+    <!-- Branch Predictor Status -->
+    <rect x="70" y="335" width="200" height="35" fill="#8e44ad" stroke="#9b59b6" stroke-width="1" rx="3"/>
+    <text x="170" y="355" text-anchor="middle" fill="#ecf0f1" font-family="monospace" font-size="10">Branch Predictor</text>
+    <text x="170" y="365" text-anchor="middle" fill="#bdc3c7" font-family="monospace" font-size="8" id="branch-prediction">Predicting: TAKEN (85%)</text>
+    
+    <!-- Prefetch Status -->
+    <rect x="300" y="335" width="200" height="35" fill="#27ae60" stroke="#2ecc71" stroke-width="1" rx="3"/>
+    <text x="400" y="355" text-anchor="middle" fill="#ecf0f1" font-family="monospace" font-size="10">Next-Line Prefetch</text>
+    <text x="400" y="365" text-anchor="middle" fill="#bdc3c7" font-family="monospace" font-size="8">Fetching ahead +64B</text>
+    
+    <!-- Loop Buffer -->
+    <rect x="530" y="335" width="200" height="35" fill="#e67e22" stroke="#d35400" stroke-width="1" rx="3"/>
+    <text x="630" y="355" text-anchor="middle" fill="#ecf0f1" font-family="monospace" font-size="10">Loop Stream Buffer</text>
+    <text x="630" y="365" text-anchor="middle" fill="#bdc3c7" font-family="monospace" font-size="8" id="loop-detection">6 μops detected</text>
+  </g>
+
+  <!-- Out-of-Order Execution Window -->
+  <g class="ooo-window">
+    <rect x="50" y="400" width="1300" height="150" fill="#34495e" stroke="#2c3e50" stroke-width="2" rx="5"/>
+    <text x="700" y="425" text-anchor="middle" fill="#ecf0f1" font-family="monospace" font-size="14" font-weight="bold">Out-of-Order Execution Window</text>
+    
+    <!-- ROB Entries -->
+    <g class="rob-entries">
+      <text x="70" y="450" fill="#ecf0f1" font-family="monospace" font-size="12">Reorder Buffer (ROB):</text>
+      
+      <!-- ROB Entry visualization -->
+      <rect x="70" y="460" width="40" height="20" fill="#27ae60" stroke="#2ecc71" stroke-width="1"/>
+      <text x="90" y="475" text-anchor="middle" fill="#ecf0f1" font-family="monospace" font-size="8">LOAD</text>
+      
+      <rect x="120" y="460" width="40" height="20" fill="#3498db" stroke="#2980b9" stroke-width="1"/>
+      <text x="140" y="475" text-anchor="middle" fill="#ecf0f1" font-family="monospace" font-size="8">CMP</text>
+      
+      <rect x="170" y="460" width="40" height="20" fill="#e74c3c" stroke="#c0392b" stroke-width="1"/>
+      <text x="190" y="475" text-anchor="middle" fill="#ecf0f1" font-family="monospace" font-size="8">JE</text>
+      
+      <rect x="220" y="460" width="40" height="20" fill="#27ae60" stroke="#2ecc71" stroke-width="1"/>
+      <text x="240" y="475" text-anchor="middle" fill="#ecf0f1" font-family="monospace" font-size="8">LOAD</text>
+      
+      <rect x="270" y="460" width="40" height="20" fill="#3498db" stroke="#2980b9" stroke-width="1"/>
+      <text x="290" y="475" text-anchor="middle" fill="#ecf0f1" font-family="monospace" font-size="8">TEST</text>
+      
+      <rect x="320" y="460" width="40" height="20" fill="#e74c3c" stroke="#c0392b" stroke-width="1"/>
+      <text x="340" y="475" text-anchor="middle" fill="#ecf0f1" font-family="monospace" font-size="8">JNE</text>
+    </g>
+    
+    <!-- Load/Store Queue -->
+    <g class="load-store-queue">
+      <text x="400" y="450" fill="#ecf0f1" font-family="monospace" font-size="12">Load/Store Queue:</text>
+      
+      <rect x="400" y="460" width="150" height="20" fill="#f39c12" stroke="#e67e22" stroke-width="1" rx="2"/>
+      <text x="475" y="475" text-anchor="middle" fill="#2c3e50" font-family="monospace" font-size="9">LOAD [rax+0] → r1 (pending)</text>
+      
+      <rect x="400" y="485" width="150" height="20" fill="#f39c12" stroke="#e67e22" stroke-width="1" rx="2"/>
+      <text x="475" y="500" text-anchor="middle" fill="#2c3e50" font-family="monospace" font-size="9">LOAD [rax+8] → rax (ready)</text>
+    </g>
+    
+    <!-- Memory Disambiguation -->
+    <g class="memory-disambiguation">
+      <text x="580" y="450" fill="#ecf0f1" font-family="monospace" font-size="12">Memory Disambiguation:</text>
+      <text x="590" y="470" fill="#2ecc71" font-family="monospace" font-size="10">✓ No address conflicts detected</text>
+      <text x="590" y="485" fill="#2ecc71" font-family="monospace" font-size="10">✓ Loads can execute speculatively</text>
+      <text x="590" y="500" fill="#f39c12" font-family="monospace" font-size="10">⚠ Watching for memory ordering violations</text>
+    </g>
+    
+    <!-- Speculation Status -->
+    <g class="speculation-status">
+      <text x="900" y="450" fill="#ecf0f1" font-family="monospace" font-size="12">Speculation Status:</text>
+      <text x="910" y="470" fill="#2ecc71" font-family="monospace" font-size="10">✓ Branch prediction: HIGH confidence</text>
+      <text x="910" y="485" fill="#f39c12" font-family="monospace" font-size="10">⚠ Data dependency chain: 3 levels deep</text>
+      <text x="910" y="500" fill="#e74c3c" font-family="monospace" font-size="10">⚠ Potential cache misses detected</text>
+    </g>
+  </g>
+
+  <!-- Memory Hierarchy Impact -->
+  <g class="memory-impact">
+    <rect x="50" y="580" width="1300" height="200" fill="#1abc9c" stroke="#16a085" stroke-width="2" rx="5"/>
+    <text x="700" y="610" text-anchor="middle" fill="#2c3e50" font-family="monospace" font-size="14" font-weight="bold">Memory Hierarchy &amp; Cache Behavior</text>
+    
+    <!-- Cache Performance -->
+    <g class="cache-performance">
+      <text x="70" y="640" fill="#2c3e50" font-family="monospace" font-size="12">Cache Performance Analysis:</text>
+      
+      <!-- L1D Cache -->
+      <rect x="70" y="650" width="180" height="60" fill="#2ecc71" stroke="#27ae60" stroke-width="1" rx="3"/>
+      <text x="160" y="670" text-anchor="middle" fill="#ecf0f1" font-family="monospace" font-size="10">L1D Cache</text>
+      <text x="80" y="685" fill="#ecf0f1" font-family="monospace" font-size="9" id="l1d-stats">Hit Rate: 75%</text>
+      <text x="80" y="698" fill="#ecf0f1" font-family="monospace" font-size="9">Miss Penalty: 12 cycles</text>
+      
+      <!-- L2 Cache -->
+      <rect x="270" y="650" width="180" height="60" fill="#3498db" stroke="#2980b9" stroke-width="1" rx="3"/>
+      <text x="360" y="670" text-anchor="middle" fill="#ecf0f1" font-family="monospace" font-size="10">L2 Cache</text>
+      <text x="280" y="685" fill="#ecf0f1" font-family="monospace" font-size="9" id="l2-stats">Hit Rate: 45%</text>
+      <text x="280" y="698" fill="#ecf0f1" font-family="monospace" font-size="9">Miss Penalty: 300 cycles</text>
+      
+      <!-- Prefetcher -->
+      <rect x="470" y="650" width="180" height="60" fill="#95a5a6" stroke="#7f8c8d" stroke-width="1" rx="3"/>
+      <text x="560" y="670" text-anchor="middle" fill="#2c3e50" font-family="monospace" font-size="10">Prefetcher</text>
+      <text x="480" y="685" fill="#2c3e50" font-family="monospace" font-size="9">Stream Prefetch: DISABLED</text>
+      <text x="480" y="698" fill="#2c3e50" font-family="monospace" font-size="9">(Random access pattern)</text>
+    </g>
+    
+    <!-- Memory Access Pattern -->
+    <g class="memory-pattern">
+      <text x="700" y="640" fill="#2c3e50" font-family="monospace" font-size="12">Memory Access Pattern:</text>
+      
+      <!-- Linked List Nodes -->
+      <g class="linked-list-viz">
+        <rect x="720" y="650" width="50" height="30" fill="#e74c3c" stroke="#c0392b" stroke-width="1"/>
+        <text x="745" y="670" text-anchor="middle" fill="#ecf0f1" font-family="monospace" font-size="8">Node1</text>
+        
+        <path d="M 770 665 L 800 665" stroke="#34495e" stroke-width="2" marker-end="url(#arrow-gray)"/>
+        
+        <rect x="810" y="650" width="50" height="30" fill="#e74c3c" stroke="#c0392b" stroke-width="1"/>
+        <text x="835" y="670" text-anchor="middle" fill="#ecf0f1" font-family="monospace" font-size="8">Node2</text>
+        
+        <path d="M 860 665 L 890 665" stroke="#34495e" stroke-width="2" marker-end="url(#arrow-gray)"/>
+        
+        <rect x="900" y="650" width="50" height="30" fill="#e74c3c" stroke="#c0392b" stroke-width="1"/>
+        <text x="925" y="670" text-anchor="middle" fill="#ecf0f1" font-family="monospace" font-size="8">Node3</text>
+        
+        <text x="745" y="695" text-anchor="middle" fill="#e74c3c" font-family="monospace" font-size="8">Cache Miss</text>
+        <text x="835" y="695" text-anchor="middle" fill="#e74c3c" font-family="monospace" font-size="8">Cache Miss</text>
+        <text x="925" y="695" text-anchor="middle" fill="#f39c12" font-family="monospace" font-size="8">Cache Hit?</text>
+      </g>
+      
+      <text x="720" y="720" fill="#c0392b" font-family="monospace" font-size="10">⚠ Poor spatial locality - each node likely in different cache line</text>
+      <text x="720" y="735" fill="#c0392b" font-family="monospace" font-size="10">⚠ Unpredictable access pattern defeats prefetchers</text>
+      <text x="720" y="750" fill="#2c3e50" font-family="monospace" font-size="10">💡 Consider cache-friendly data structures (arrays, B-trees)</text>
+    </g>
+  </g>
+
+  <!-- Performance Analysis -->
+  <g class="performance-analysis">
+    <rect x="50" y="800" width="1300" height="150" fill="#7f8c8d" stroke="#95a5a6" stroke-width="2" rx="5"/>
+    <text x="700" y="830" text-anchor="middle" fill="#2c3e50" font-family="monospace" font-size="14" font-weight="bold">Performance Analysis &amp; Bottlenecks</text>
+    
+    <text x="70" y="860" fill="#2c3e50" font-family="monospace" font-size="11">Cycle Breakdown (per iteration):</text>
+    <text x="90" y="880" fill="#2c3e50" font-family="monospace" font-size="10">• Useful work: 2-3 cycles (compare + branch)</text>
+    <text x="90" y="895" fill="#c0392b" font-family="monospace" font-size="10">• Memory stalls: 15-300 cycles (cache misses)</text>
+    <text x="90" y="910" fill="#e67e22" font-family="monospace" font-size="10">• Branch misprediction: 15-20 cycles (when target found)</text>
+    <text x="90" y="925" fill="#2c3e50" font-family="monospace" font-size="10">• Total IPC: ~0.1-0.3 (severely memory bound)</text>
+    
+    <text x="450" y="860" fill="#2c3e50" font-family="monospace" font-size="11">Optimization Opportunities:</text>
+    <text x="470" y="880" fill="#27ae60" font-family="monospace" font-size="10">✓ Prefetch software hints: __builtin_prefetch()</text>
+    <text x="470" y="895" fill="#27ae60" font-family="monospace" font-size="10">✓ Loop unrolling to reduce branch overhead</text>
+    <text x="470" y="910" fill="#27ae60" font-family="monospace" font-size="10">✓ Data structure reorganization (cache-friendly layout)</text>
+    <text x="470" y="925" fill="#27ae60" font-family="monospace" font-size="10">✓ Blocking/tiling for better locality</text>
+    
+    <text x="850" y="860" fill="#2c3e50" font-family="monospace" font-size="11">Intel VTune Analysis:</text>
+    <text x="870" y="880" fill="#e74c3c" font-family="monospace" font-size="10">🔥 Backend Bound: 85%</text>
+    <text x="870" y="895" fill="#c0392b" font-family="monospace" font-size="10">🔥 Memory Bound: 80%</text>
+    <text x="870" y="910" fill="#f39c12" font-family="monospace" font-size="10">⚠ Bad Speculation: 8%</text>
+    <text x="870" y="925" fill="#2ecc71" font-family="monospace" font-size="10">✓ Retiring: 7%</text>
+  </g>
+
+  <!-- Microarchitectural Events -->
+  <g class="microarch-events">
+    <rect x="50" y="980" width="1300" height="100" fill="#2c3e50" stroke="#34495e" stroke-width="2" rx="5"/>
+    <text x="700" y="1010" text-anchor="middle" fill="#ecf0f1" font-family="monospace" font-size="14" font-weight="bold">Real-time Microarchitectural Events</text>
+    
+    <text x="70" y="1035" fill="#ecf0f1" font-family="monospace" font-size="10" id="cycle-counter">Cycle: 1,247</text>
+    <text x="200" y="1035" fill="#e74c3c" font-family="monospace" font-size="10" id="cache-miss-event">L1D MISS: 0x7fff12340008</text>
+    <text x="450" y="1035" fill="#f39c12" font-family="monospace" font-size="10" id="branch-event">BRANCH: TAKEN (predicted)</text>
+    <text x="650" y="1035" fill="#2ecc71" font-family="monospace" font-size="10" id="retirement-event">RETIRED: 2 μops</text>
+    <text x="850" y="1035" fill="#3498db" font-family="monospace" font-size="10" id="fetch-event">FETCH: 16 bytes</text>
+    
+    <text x="70" y="1055" fill="#95a5a6" font-family="monospace" font-size="9">ROB occupancy: 45/224</text>
+    <text x="250" y="1055" fill="#95a5a6" font-family="monospace" font-size="9">Load buffer: 8/70</text>
+    <text x="400" y="1055" fill="#95a5a6" font-family="monospace" font-size="9">Branch history: 0b10101110</text>
+    <text x="600" y="1055" fill="#95a5a6" font-family="monospace" font-size="9">MSHRs used: 3/10</text>
+  </g>
+
+  <!-- Arrow markers -->
+  <defs>
+    <marker id="arrow-gray" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L6,3 z" fill="#34495e"/>
+    </marker>
+    
+    <!-- Animation definitions -->
+    <style>
+      .flow-instruction { 
+        stroke-dasharray: 10;
+        animation: dash 2s linear infinite;
+      }
+      .flow-memory { 
+        stroke-dasharray: 5;
+        animation: dash 1.5s linear infinite;
+      }
+      @keyframes dash {
+        to { stroke-dashoffset: -20; }
+      }
+      
+      .hot-line {
+        animation: pulse 2s ease-in-out infinite;
+      }
+      @keyframes pulse {
+        0%, 100% { fill: #ffd700; }
+        50% { fill: #ff6b6b; }
+      }
+    </style>
+  </defs>
+</svg>

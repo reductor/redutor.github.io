@@ -1,0 +1,259 @@
+<html>
+<body>
+<div class="controls">
+<label for="interactive">Interactive Stepping:</label>
+<input type="checkbox" id="interactive" checked>
+
+<button id="stepButton" disabled>Step</button>
+</div>
+
+<pre id="cppCode"></pre>
+<div id="stack"></div>
+
+<style>
+    /* CSS styles (modify as needed) */
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      margin: 30px;
+    }
+
+
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between; /* Align items horizontally */
+  margin-bottom: 10px;
+}
+
+.controls label {
+  margin-right: 10px;
+}
+
+    #cppContainer {
+      display: flex;
+      flex-direction: row;
+      align-items: flex-start;
+    }
+
+
+
+
+#stepButton {
+  margin-top: 10px;
+}
+/*
+    #cppCode {
+      font-family: monospace;
+      background-color: #f5f5f5;
+      padding: 10px;
+      border: 1px solid #ccc;
+      margin-right: 20px;
+      flex: 1;
+    }
+    */
+#cppCode {
+  font-family: "Courier New", monospace;
+  white-space: pre-wrap;
+  margin-bottom: 10px;
+}
+
+
+#stack {
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: flex-start;
+  background-color: #f2f2f2;
+  padding: 10px;
+  border: 1px solid #ccc;
+  width: 400px;
+  height: 400px; /* Set the desired height for the stack */
+  overflow-y: auto;
+}
+        .highlighted-line {
+      background-color: yellow;
+    }
+ 
+ 
+.function-name {
+  font-size: 0.85em; /* Adjust the font size as needed */
+  font-weight: normal; /* Reduce the font weight */
+  color: #555; /* Use a darker color for the function name */
+  position: relative; /* Set the position to relative */
+  z-index: 1; /* Ensure the function name appears above the border */
+}
+.stack-frame {
+  margin-bottom: 10px;
+  padding: 10px;
+  border: 1px solid #ccc;
+  position: relative; /* Set the position to relative */
+}
+
+.stack-frame::before {
+  content: attr(data-title); /* Use the function name as the title */
+  position: absolute;
+  top: -12px; /* Adjust the distance from the top of the stack frame box */
+  left: 10px; /* Adjust the distance from the left of the stack frame box */
+  font-size: 0.85em; /* Adjust the font size as needed */
+  font-weight: normal; /* Reduce the font weight */
+  color: #555; /* Use a darker color for the function name */
+  padding: 2px; /* Add some padding around the function name */
+  border: 1px solid #ccc; /* Add a border around the function name */
+  background-color: #fff; /* Set a background color for the function name to cover the border behind it */
+}
+
+/* Unique styles for each stack frame */
+.stack-frame:nth-child(odd) {
+  background-color: #f0f0f0; /* Light gray background for odd stack frames */
+}
+
+.stack-frame:nth-child(even) {
+  background-color: #f5f5f5; /* Slightly lighter gray background for even stack frames */
+}
+
+</style>
+
+<script>
+const consoleElement = document.getElementById('console');
+const stackElement = document.getElementById('stack');
+const cppCodeElement = document.getElementById('cppCode');
+const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
+
+const stackFrames = [];
+
+function addStackFrame(functionName, returnAddress, variables) {
+  const frame = {
+    functionName,
+    returnAddress,
+    variables,
+  };
+  stackFrames.push(frame);
+  updateStackDisplay();
+}
+
+function removeStackFrame() {
+  stackFrames.pop();
+  updateStackDisplay();
+}
+
+function updateStackFrameVariables(variables) {
+  if (stackFrames.length > 0) {
+    stackFrames[stackFrames.length - 1].variables = variables;
+    updateStackDisplay();
+  }
+}
+
+function updateStackDisplay() {
+  stackElement.innerHTML = stackFrames
+    //.slice() // Create a copy of stackFrames to avoid modifying the original array
+    //.reverse() // Reverse the order of stackFrames to display the most recent frame at the top
+    .map((frame, index) => {
+      const varsStr = frame.variables.map(v => `${v.name} = ${v.value}`).join(', ');
+      const stackFrameId = `stack-frame-${index}`; // Unique ID for each stack frame
+      return `<div>Return Address: ${frame.returnAddress}<br/>&nbsp;<br/></div>
+                <div class="stack-frame" id="${stackFrameId}" data-title="${frame.functionName}">
+                
+                <div>Variables: ${varsStr}</div>
+              </div>`;
+    })
+    .join('');
+  
+  stackElement.scrollTo(0,-stackElement.scrollHeight);
+}
+
+
+
+function highlightCurrentLine(lineNumber) {
+  const lines = cppCodeElement.textContent.trim().split('\n');
+  const highlightedLines = lines.map((line, index) => {
+    return index === lineNumber - 1 ? `<span class="highlighted-line">${line}</span>` : line;
+  });
+  cppCodeElement.innerHTML = highlightedLines.join('\n');
+}
+
+
+async function startFunctionCall(functionName, returnAddress, variables, line) {
+  addStackFrame(functionName, returnAddress, variables);
+  highlightCurrentLine(line);
+  await delay(200);
+}
+
+async function stepFunctionCall(line) {
+  highlightCurrentLine(line);
+  await delay(200);
+}
+
+async function endFunctionCall(line) {
+  highlightCurrentLine(line);
+  await delay(200);
+  removeStackFrame();
+}
+
+async function executeAnimation() {
+  const cppSourceCode = `1| int addNumbers(int a, int b) {
+2|   return a + b;
+3| }
+4|
+5| int factorial(int n) {
+6|   if (n == 0 || n == 1) {
+7|     return 1;
+8|   } else {
+9|     return n * factorial(n - 1);
+10|  }
+11|}
+12|
+13|int main() {
+14|  int a = 5;
+15|  int b = 3;
+16|  int result1 = addNumbers(a, b);
+17|
+18|  int n = 4;
+19|  int result2 = factorial(n);
+20|
+21|  return 0;
+22|}`;
+
+  cppCodeElement.innerHTML = cppSourceCode;
+
+  await startFunctionCall('main()', null, [], 13);
+  while (true) {
+    for (let line = 14; line <= 16; line++) {
+      await stepFunctionCall(line);
+    }
+    await startFunctionCall('addNumbers(5,3)', 'main (Line 17)', [], 1);
+    await stepFunctionCall(2);
+    await endFunctionCall(3);
+    for (let line = 17; line <= 19; line++) {
+       await stepFunctionCall(line);
+    }
+    for (let step = 3; step > 0; step--) {
+      await startFunctionCall(`factorial(${step})`, step == 0 ? 'main (Line 20)' : 'factorial (Line 10)', [{ name: 'n', value: step }], 5);
+      await stepFunctionCall(6);
+      if (step == 1) {
+        await stepFunctionCall(7);
+        await stepFunctionCall(10);
+        await stepFunctionCall(11);
+      }else { 
+        await stepFunctionCall(8);
+        await stepFunctionCall(9);
+      }
+    }
+
+    for (let step = 0; step < 3; step++) {
+      await stepFunctionCall(10);
+      await endFunctionCall(11);
+    }
+    for (let line = 19; line <= 22; line++) {
+       await stepFunctionCall(line);
+    }
+ }
+
+  //consoleElement.textContent += '\nAll function calls completed!';
+}
+
+executeAnimation();
+
+</script>
+</body>  
+</html>

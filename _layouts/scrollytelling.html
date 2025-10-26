@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="{{ page.lang | default: site.lang | default: "en" }}">
+
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {%- seo -%}
+  <link rel="stylesheet" href="{{ "/assets/main.css" | relative_url }}">
+  <link rel="stylesheet" href="{{ "/assets/css/scrollytelling.css" | relative_url }}">
+  {%- feed_meta -%}
+  {%- if jekyll.environment == 'production' and site.google_analytics -%}
+    {%- include google-analytics.html -%}
+  {%- endif -%}
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+</head>
+
+<body class="scrollytelling-page">
+
+  {%- include header.html -%}
+
+  <main class="page-content" aria-label="Content">
+    <div class="scrolly-wrapper">
+      <!-- Fixed visualization container -->
+      <div class="fixed-visual" id="main-visual">
+        <div class="zoom-container" id="zoom-container">
+          <!-- SVG graphics will be inserted here -->
+        </div>
+      </div>
+      
+      <!-- Scrollable content sections -->
+      <div class="scroll-content">
+        {{ content }}
+      </div>
+    </div>
+  </main>
+
+  {%- include footer.html -%}
+
+  <script src="{{ "/assets/js/scrollytelling.js" | relative_url }}"></script>
+
+</body>
+
+</html>

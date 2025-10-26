@@ -1,0 +1,236 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" class="svg-graphic motherboard-graphic active" id="motherboard-svg">
+  <defs>
+    <!-- PCB texture gradient -->
+    <linearGradient id="pcbGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#2d5a3d"/>
+      <stop offset="50%" style="stop-color:#1e4a2e"/>
+      <stop offset="100%" style="stop-color:#2d5a3d"/>
+    </linearGradient>
+    
+    <!-- Mounting hole pattern -->
+    <circle id="mountingHole" r="8" fill="#1a1a1a" stroke="#444" stroke-width="1"/>
+    
+    <!-- CPU socket pin pattern -->
+    <pattern id="cpuPins" x="0" y="0" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect width="4" height="4" fill="#0a0a0a"/>
+      <circle cx="2" cy="2" r="0.4" fill="#666"/>
+    </pattern>
+  </defs>
+
+  <!-- Main PCB Board -->
+  <rect x="100" y="100" width="600" height="400" fill="url(#pcbGradient)" stroke="#1a4a2e" stroke-width="3" rx="12"/>
+  
+  <!-- Mounting holes -->
+  <use href="#mountingHole" x="120" y="120"/>
+  <use href="#mountingHole" x="680" y="120"/>
+  <use href="#mountingHole" x="120" y="480"/>
+  <use href="#mountingHole" x="680" y="480"/>
+  
+  <!-- I/O Panel (left side) -->
+  <rect x="100" y="200" width="30" height="150" fill="#1a1a1a" stroke="#666" stroke-width="2" rx="2"/>
+  
+  <!-- I/O Ports -->
+  <rect x="105" y="210" width="20" height="12" fill="#333" stroke="#777" stroke-width="0.5"/>
+  <rect x="105" y="225" width="20" height="12" fill="#333" stroke="#777" stroke-width="0.5"/>
+  <rect x="105" y="240" width="20" height="15" fill="#333" stroke="#777" stroke-width="0.5"/>
+  <rect x="105" y="260" width="20" height="20" fill="#333" stroke="#777" stroke-width="0.5"/>
+  <rect x="105" y="285" width="20" height="12" fill="#333" stroke="#777" stroke-width="0.5"/>
+  <rect x="105" y="300" width="20" height="12" fill="#333" stroke="#777" stroke-width="0.5"/>
+  <rect x="105" y="315" width="20" height="15" fill="#333" stroke="#777" stroke-width="0.5"/>
+  <rect x="105" y="335" width="20" height="10" fill="#333" stroke="#777" stroke-width="0.5"/>
+  
+  <text x="85" y="275" text-anchor="middle" fill="#888" font-family="monospace" font-size="8" transform="rotate(-90 85 275)">I/O Panel</text>
+
+  <!-- CPU Socket -->
+  <rect x="300" y="220" width="80" height="80" fill="#1a1a1a" stroke="#444" stroke-width="3" rx="4"/>
+  <rect x="290" y="210" width="100" height="100" fill="none" stroke="#666" stroke-width="1.5" rx="6"/>
+  <rect x="305" y="225" width="70" height="70" fill="url(#cpuPins)"/>
+  <text x="340" y="200" text-anchor="middle" fill="#00d4ff" font-family="monospace" font-size="14" font-weight="bold">CPU</text>
+
+  <!-- VRM Section (above CPU) -->
+  <g class="vrm-section">
+    <!-- VRM Chokes -->
+    <circle cx="250" cy="160" r="6" fill="#444" stroke="#666"/>
+    <circle cx="270" cy="160" r="6" fill="#444" stroke="#666"/>
+    <circle cx="290" cy="160" r="6" fill="#444" stroke="#666"/>
+    <circle cx="310" cy="160" r="6" fill="#444" stroke="#666"/>
+    <circle cx="330" cy="160" r="6" fill="#444" stroke="#666"/>
+    <circle cx="350" cy="160" r="6" fill="#444" stroke="#666"/>
+    <circle cx="370" cy="160" r="6" fill="#444" stroke="#666"/>
+    <circle cx="390" cy="160" r="6" fill="#444" stroke="#666"/>
+    
+    <!-- Second row -->
+    <circle cx="250" cy="180" r="6" fill="#444" stroke="#666"/>
+    <circle cx="270" cy="180" r="6" fill="#444" stroke="#666"/>
+    <circle cx="290" cy="180" r="6" fill="#444" stroke="#666"/>
+    <circle cx="310" cy="180" r="6" fill="#444" stroke="#666"/>
+    <circle cx="330" cy="180" r="6" fill="#444" stroke="#666"/>
+    <circle cx="350" cy="180" r="6" fill="#444" stroke="#666"/>
+    <circle cx="370" cy="180" r="6" fill="#444" stroke="#666"/>
+    <circle cx="390" cy="180" r="6" fill="#444" stroke="#666"/>
+    
+    <!-- VRM MOSFETs -->
+    <rect x="245" y="140" width="10" height="8" fill="#1a1a1a" stroke="#888" stroke-width="0.5"/>
+    <rect x="265" y="140" width="10" height="8" fill="#1a1a1a" stroke="#888" stroke-width="0.5"/>
+    <rect x="285" y="140" width="10" height="8" fill="#1a1a1a" stroke="#888" stroke-width="0.5"/>
+    <rect x="305" y="140" width="10" height="8" fill="#1a1a1a" stroke="#888" stroke-width="0.5"/>
+    <rect x="325" y="140" width="10" height="8" fill="#1a1a1a" stroke="#888" stroke-width="0.5"/>
+    <rect x="345" y="140" width="10" height="8" fill="#1a1a1a" stroke="#888" stroke-width="0.5"/>
+    <rect x="365" y="140" width="10" height="8" fill="#1a1a1a" stroke="#888" stroke-width="0.5"/>
+    <rect x="385" y="140" width="10" height="8" fill="#1a1a1a" stroke="#888" stroke-width="0.5"/>
+    
+    <text x="320" y="130" text-anchor="middle" fill="#ffaa00" font-family="monospace" font-size="10">VRM</text>
+  </g>
+
+  <!-- Memory Slots (vertical, right of CPU) -->
+  <rect x="450" y="180" width="10" height="100" fill="#2a2a2a" stroke="#666" stroke-width="1.5" rx="2"/>
+  <rect x="470" y="180" width="10" height="100" fill="#2a2a2a" stroke="#666" stroke-width="1.5" rx="2"/>
+  <rect x="500" y="180" width="10" height="100" fill="#2a2a2a" stroke="#666" stroke-width="1.5" rx="2"/>
+  <rect x="520" y="180" width="10" height="100" fill="#2a2a2a" stroke="#666" stroke-width="1.5" rx="2"/>
+  
+  <!-- Memory slot retention clips -->
+  <rect x="448" y="175" width="14" height="4" fill="#888" rx="1"/>
+  <rect x="448" y="281" width="14" height="4" fill="#888" rx="1"/>
+  <rect x="468" y="175" width="14" height="4" fill="#888" rx="1"/>
+  <rect x="468" y="281" width="14" height="4" fill="#888" rx="1"/>
+  <rect x="498" y="175" width="14" height="4" fill="#888" rx="1"/>
+  <rect x="498" y="281" width="14" height="4" fill="#888" rx="1"/>
+  <rect x="518" y="175" width="14" height="4" fill="#888" rx="1"/>
+  <rect x="518" y="281" width="14" height="4" fill="#888" rx="1"/>
+  
+  <!-- Memory slot notches -->
+  <rect x="452" y="225" width="2" height="10" fill="#0a0a0a"/>
+  <rect x="472" y="225" width="2" height="10" fill="#0a0a0a"/>
+  <rect x="502" y="225" width="2" height="10" fill="#0a0a0a"/>
+  <rect x="522" y="225" width="2" height="10" fill="#0a0a0a"/>
+  
+  <!-- Memory slot labels -->
+  <text x="440" y="190" text-anchor="middle" fill="#ffaa00" font-family="monospace" font-size="7" transform="rotate(-90 440 190)">A1</text>
+  <text x="440" y="210" text-anchor="middle" fill="#ffaa00" font-family="monospace" font-size="7" transform="rotate(-90 440 210)">A2</text>
+  <text x="440" y="240" text-anchor="middle" fill="#ffaa00" font-family="monospace" font-size="7" transform="rotate(-90 440 240)">B1</text>
+  <text x="440" y="260" text-anchor="middle" fill="#ffaa00" font-family="monospace" font-size="7" transform="rotate(-90 440 260)">B2</text>
+  
+  <text x="485" y="165" text-anchor="middle" fill="#888" font-family="monospace" font-size="10">Memory</text>
+
+  <!-- Chipset (below CPU) -->
+  <rect x="310" y="350" width="60" height="60" fill="#1a1a1a" stroke="#666" stroke-width="2" rx="4"/>
+  <circle cx="340" cy="380" r="15" fill="#333" stroke="#888" stroke-width="1"/>
+  <text x="340" y="330" text-anchor="middle" fill="#ffaa00" font-family="monospace" font-size="12">Chipset</text>
+  <text x="340" y="425" text-anchor="middle" fill="#888" font-family="monospace" font-size="8">PCH</text>
+
+  <!-- PCIe Slots (bottom area) -->
+  <!-- Main PCIe x16 slot -->
+  <rect x="180" y="350" width="150" height="8" fill="#2a2a2a" stroke="#666" stroke-width="1"/>
+  <rect x="175" y="348" width="160" height="12" fill="none" stroke="#888" stroke-width="1" stroke-dasharray="4,2"/>
+  <text x="255" y="340" text-anchor="middle" fill="#ffaa00" font-family="monospace" font-size="9">PCIe 5.0 x16</text>
+  
+  <!-- PCIe x8 slot -->
+  <rect x="180" y="380" width="80" height="8" fill="#2a2a2a" stroke="#666" stroke-width="1"/>
+  <text x="220" y="370" text-anchor="middle" fill="#888" font-family="monospace" font-size="8">PCIe x8</text>
+  
+  <!-- PCIe x4 slot -->
+  <rect x="180" y="410" width="40" height="8" fill="#2a2a2a" stroke="#666" stroke-width="1"/>
+  <text x="200" y="400" text-anchor="middle" fill="#888" font-family="monospace" font-size="7">PCIe x4</text>
+  
+  <!-- PCIe x1 slots -->
+  <rect x="180" y="440" width="20" height="8" fill="#2a2a2a" stroke="#666" stroke-width="1"/>
+  <rect x="210" y="440" width="20" height="8" fill="#2a2a2a" stroke="#666" stroke-width="1"/>
+  <rect x="240" y="440" width="20" height="8" fill="#2a2a2a" stroke="#666" stroke-width="1"/>
+  <text x="220" y="430" text-anchor="middle" fill="#888" font-family="monospace" font-size="6">PCIe x1</text>
+
+  <!-- Power Connectors -->
+  <!-- 24-pin ATX (right edge) -->
+  <rect x="620" y="180" width="30" height="50" fill="#2a2a2a" stroke="#666" stroke-width="1.5"/>
+  <g stroke="#888" stroke-width="0.5" opacity="0.8">
+    <line x1="625" y1="185" x2="625" y2="225"/>
+    <line x1="630" y1="185" x2="630" y2="225"/>
+    <line x1="635" y1="185" x2="635" y2="225"/>
+    <line x1="640" y1="185" x2="640" y2="225"/>
+    <line x1="645" y1="185" x2="645" y2="225"/>
+  </g>
+  <text x="635" y="170" text-anchor="middle" fill="#ffaa00" font-family="monospace" font-size="9">24-pin</text>
+  
+  <!-- 8-pin CPU power (top) -->
+  <rect x="280" y="110" width="20" height="25" fill="#2a2a2a" stroke="#666" stroke-width="1.5"/>
+  <g stroke="#888" stroke-width="0.5" opacity="0.8">
+    <line x1="285" y1="115" x2="285" y2="130"/>
+    <line x1="290" y1="115" x2="290" y2="130"/>
+    <line x1="295" y1="115" x2="295" y2="130"/>
+  </g>
+  <text x="290" y="105" text-anchor="middle" fill="#ffaa00" font-family="monospace" font-size="8">8-pin</text>
+
+  <!-- M.2 Slots -->
+  <rect x="220" y="320" width="60" height="5" fill="#1a1a1a" stroke="#666" stroke-width="1"/>
+  <rect x="400" y="320" width="60" height="5" fill="#1a1a1a" stroke="#666" stroke-width="1"/>
+  
+  <!-- M.2 mounting screws -->
+  <circle cx="245" cy="322" r="1.5" fill="#888"/>
+  <circle cx="425" cy="322" r="1.5" fill="#888"/>
+  
+  <text x="250" y="310" text-anchor="middle" fill="#888" font-family="monospace" font-size="7">M.2_1</text>
+  <text x="430" y="310" text-anchor="middle" fill="#888" font-family="monospace" font-size="7">M.2_2</text>
+
+  <!-- SATA Connectors -->
+  <g transform="translate(480, 370)">
+    <rect x="0" y="0" width="10" height="18" fill="#2a2a2a" stroke="#666" stroke-width="0.8"/>
+    <rect x="12" y="0" width="10" height="18" fill="#2a2a2a" stroke="#666" stroke-width="0.8"/>
+    <rect x="24" y="0" width="10" height="18" fill="#2a2a2a" stroke="#666" stroke-width="0.8"/>
+    <rect x="36" y="0" width="10" height="18" fill="#2a2a2a" stroke="#666" stroke-width="0.8"/>
+    <rect x="48" y="0" width="10" height="18" fill="#2a2a2a" stroke="#666" stroke-width="0.8"/>
+    <rect x="60" y="0" width="10" height="18" fill="#2a2a2a" stroke="#666" stroke-width="0.8"/>
+    <text x="35" y="-8" text-anchor="middle" fill="#888" font-family="monospace" font-size="8">SATA 6Gb/s</text>
+  </g>
+  
+  <!-- Additional SATA ports -->
+  <g transform="translate(480, 400)">
+    <rect x="0" y="0" width="10" height="18" fill="#2a2a2a" stroke="#666" stroke-width="0.8"/>
+    <rect x="12" y="0" width="10" height="18" fill="#2a2a2a" stroke="#666" stroke-width="0.8"/>
+    <text x="11" y="-8" text-anchor="middle" fill="#888" font-family="monospace" font-size="7">SATA</text>
+  </g>
+
+  <!-- Additional components -->
+  <!-- BIOS chip -->
+  <rect x="160" y="380" width="18" height="12" fill="#1a1a1a" stroke="#666" stroke-width="0.8"/>
+  <text x="169" y="375" text-anchor="middle" fill="#ffaa00" font-family="monospace" font-size="6">BIOS</text>
+  
+  <!-- Crystal oscillator -->
+  <rect x="200" y="280" width="15" height="10" fill="#c0c0c0" stroke="#888" stroke-width="0.8" rx="2"/>
+  <text x="207" y="275" text-anchor="middle" fill="#888" font-family="monospace" font-size="5">25MHz</text>
+  
+  <!-- CMOS battery -->
+  <circle cx="180" cy="430" r="10" fill="#c0c0c0" stroke="#888" stroke-width="1"/>
+  <circle cx="180" cy="430" r="8" fill="#silver" stroke="#aaa" stroke-width="0.5"/>
+  <text x="180" y="415" text-anchor="middle" fill="#888" font-family="monospace" font-size="6">CR2032</text>
+  
+  <!-- Fan headers -->
+  <rect x="150" y="200" width="12" height="16" fill="#1a1a1a" stroke="#666" stroke-width="0.8" rx="2"/>
+  <rect x="580" y="150" width="12" height="16" fill="#1a1a1a" stroke="#666" stroke-width="0.8" rx="2"/>
+  <text x="156" y="195" text-anchor="middle" fill="#888" font-family="monospace" font-size="5">CPU_FAN</text>
+  <text x="586" y="145" text-anchor="middle" fill="#888" font-family="monospace" font-size="5">SYS_FAN</text>
+
+  <!-- PCB Traces -->
+  <g class="traces" stroke-width="1" opacity="0.4">
+    <!-- Power traces (red) -->
+    <path d="M280,170 Q320,180 340,210" stroke="#cc4444" stroke-width="2" fill="none"/>
+    <path d="M300,170 Q330,180 350,210" stroke="#cc4444" stroke-width="2" fill="none"/>
+    
+    <!-- Memory traces (green) -->
+    <path d="M380,240 Q420,235 450,230" stroke="#44cc44" stroke-width="1.2" fill="none"/>
+    <path d="M380,250 Q420,245 470,240" stroke="#44cc44" stroke-width="1.2" fill="none"/>
+    <path d="M380,260 Q420,255 500,250" stroke="#44cc44" stroke-width="1.2" fill="none"/>
+    <path d="M380,270 Q420,265 520,260" stroke="#44cc44" stroke-width="1.2" fill="none"/>
+    
+    <!-- Chipset traces (blue) -->
+    <path d="M340,350 Q340,320 340,300" stroke="#4444cc" stroke-width="1.2" fill="none"/>
+    <path d="M350,350 Q360,320 380,300" stroke="#4444cc" stroke-width="1.2" fill="none"/>
+    
+    <!-- PCIe traces (purple) -->
+    <path d="M320,320 Q280,340 220,350" stroke="#cc44cc" stroke-width="1" fill="none"/>
+    <path d="M325,325 Q285,345 220,380" stroke="#cc44cc" stroke-width="1" fill="none"/>
+  </g>
+
+  <!-- Silkscreen labels -->
+  <text x="400" y="485" text-anchor="middle" fill="#e6e6e6" font-family="monospace" font-size="8" opacity="0.8">© 2024 Rev 1.0</text>
+  <text x="200" y="485" text-anchor="middle" fill="#e6e6e6" font-family="monospace" font-size="8" opacity="0.8">Made in Taiwan</text>
+</svg>
